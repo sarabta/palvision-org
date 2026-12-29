@@ -13,19 +13,15 @@
 <link rel="canonical" href="https://palvision.org/nomow/">
 <link rel="icon" href="icon.png">
 <style>
-@font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(fonts/amiri-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-200B,U+2010-206F,U+20AC}
 @font-face{font-family:"Rakkas";font-weight:400;font-display:swap;src:url(fonts/rakkas-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:"Rakkas";font-weight:400;font-display:swap;src:url(fonts/rakkas-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-200B,U+2010-206F,U+20AC}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-200B,U+2010-206F,U+20AC}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-200B,U+2010-206F,U+20AC}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-200B,U+2010-206F,U+20AC}
+@font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(fonts/amiri-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-200B,U+2010-206F,U+20AC}
+@font-face{font-family:"Amiri";font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Amiri";font-weight:700;font-display:swap;src:url(fonts/amiri-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-200B,U+2010-206F,U+20AC}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;color-scheme:dark;background:#15181a;color:#fff;font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow:hidden}
+body{margin:0;color-scheme:dark;background:#15181a;color:#fff;font:18px/1.6 Amiri,"Noto Naskh Arabic","Times New Roman",serif;overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 p,h1,h2{margin:0}
 #walk{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;touch-action:pan-x;overscroll-behavior-x:contain}
@@ -41,30 +37,26 @@ p,h1,h2{margin:0}
 .in{position:absolute;top:0;left:0;width:2720px;height:1530px;transform:scale(var(--k));transform-origin:0 0}
 .in svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
 .sheet{position:absolute;top:0;left:0;transform-origin:0 0}
-.sheet>button,.sheet>.card{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% -30px;background:#f7f5f0;box-shadow:0 14px 22px #0006,0 2px 4px #0004;will-change:transform}
+.sheet>button,.sheet>.card{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% -30px;background:#f7f5f0;box-shadow:0 14px 22px #0006,0 2px 4px #0004;}
+.far .in{visibility:hidden}.keys .far .in{visibility:visible}
 .sheet>button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0002 0,#0000 9%,#0000 80%,#0000001c)}
+.sheet img,.print img{background-color:#e4ddcf}
 .sheet img{position:absolute;pointer-events:none;-webkit-user-drag:none}
 .sheet.gone>button{opacity:0}
 .sheet>i{position:absolute;top:-52px;width:14px;height:78px;border-radius:2px;background:linear-gradient(90deg,#8b5c33,#c08a55 45%,#a97444 70%,#5d3a1d);box-shadow:3px 4px 5px #0005;pointer-events:none}
 .sheet>i::after{content:"";position:absolute;inset:44px 0 auto;height:4px;background:#4a2d16}
 .in button:focus-visible{outline:10px solid #c2267a;outline-offset:6px}
-.thing{position:absolute;border-radius:50%}
-.thing::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:#fff;border:7px solid #15181a99;background-clip:padding-box;animation:beat 2.8s infinite}
-.thing.hit::before{content:"";position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border-radius:50%;border:8px solid #fff;animation:ring .7s ease-out both}
-@keyframes beat{50%{transform:scale(1.35)}}@keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(1.7);opacity:0}}
-.night{position:absolute;inset:0;background:#050a18;opacity:0;transition:opacity .5s;pointer-events:none}.dark .night{opacity:.72}
-.flash::after{content:"";position:absolute;inset:0;background:#fff;pointer-events:none;animation:fl .5s ease-out both}@keyframes fl{from{opacity:.95}to{opacity:0}}
-.card{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;padding:44px;text-align:center;color:#20262a;font-size:32px;line-height:1.5}
-.card h2{font:400 78px/1.05 Rakkas,"IBM Plex Sans Arabic",serif;color:#a3301f}
+.card{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;padding:44px;text-align:center;color:#20262a;font-size:39px;line-height:1.55}
+.card h2{font:400 78px/1.05 Rakkas,Amiri,serif;color:#a3301f}
 .logos{display:flex;align-items:center;gap:26px;background:#fbfaf6;padding:16px 24px;box-shadow:0 5px 12px #0004;width:max-content;margin-top:30px;direction:rtl}
 .logos span{font-size:27px;line-height:1.3;font-weight:600;border-inline-start:2px solid #cfc8b8;padding-inline-start:26px}.logos img{display:block;height:92px;width:auto}
 
 /* lettering painted on the walls */
-.paint{position:absolute;font-family:Rakkas,"IBM Plex Sans Arabic",serif;font-weight:400;filter:url(#brush);mix-blend-mode:multiply;line-height:1}
+.paint{position:absolute;font-family:Rakkas,Amiri,serif;font-weight:400;filter:url(#brush);mix-blend-mode:multiply;line-height:1}
 #title{right:66px;top:96px;width:640px}
 #title h1{position:static;font-size:172px;line-height:.92;color:#a3301f}
-#title div{color:#2a2722;font-size:29px;line-height:1.62;font-weight:500;margin-top:26px}
-#title small{display:block;font-size:26px;line-height:1.55;margin-top:14px;color:#3d3a33}
+#title div{color:#2a2722;font-size:34px;line-height:1.55;margin-top:24px}
+#title small{display:block;font-size:30px;line-height:1.5;margin-top:12px;color:#33302a}
 /* the small clothesline you walk with */
 #line{position:fixed;inset-inline:0;bottom:0;height:128px;z-index:4;background:linear-gradient(to top,#0a0806d9,#0a080600);pointer-events:none;transition:opacity .4s,transform .5s}
 #line svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
@@ -72,19 +64,19 @@ p,h1,h2{margin:0}
 #line button::before{content:"";position:absolute;inset:-10px -9px}
 #line button>i{position:absolute;left:50%;top:-7px;width:5px;height:16px;margin-left:-2.5px;background:linear-gradient(90deg,#8b5c33,#c99461 50%,#6d4523);border-radius:1px;z-index:1}
 #line img{position:absolute;top:3px;left:3px;width:calc(100% - 6px);height:calc(var(--w)*.7);object-fit:cover;border:3px solid #f7f5f0;box-shadow:0 5px 10px #0008;-webkit-user-drag:none}
-#line span{position:absolute;top:calc(var(--w)*.7 + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;font:400 17px/1.2 Rakkas,"IBM Plex Sans Arabic",serif;text-shadow:0 1px 4px #000}
-#hint{position:fixed;inset-inline:0;bottom:122px;margin:auto;width:max-content;z-index:4;font:400 27px/1.3 Rakkas,"IBM Plex Sans Arabic",serif;padding:8px 14px;text-shadow:0 2px 10px #000,0 0 3px #000;transition:opacity .5s}
+#line span{position:absolute;top:calc(var(--w)*.7 + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;font:400 17px/1.2 Rakkas,Amiri,serif;text-shadow:0 1px 4px #000}
+#hint{position:fixed;inset-inline:0;bottom:122px;margin:auto;width:max-content;z-index:4;font:400 27px/1.3 Rakkas,Amiri,serif;padding:8px 14px;text-shadow:0 2px 10px #000,0 0 3px #000;transition:opacity .5s}
 #hint b{display:inline-block;font-weight:400;margin-inline-start:10px;animation:go 1.6s ease-in-out infinite}@keyframes go{50%{transform:translateX(-12px)}}
 @media(min-width:760px){#line{height:164px}#line span{font-size:19px}#hint{bottom:160px}}
 .walked #hint{opacity:0;pointer-events:none}
 .round{width:48px;height:48px;border-radius:50%;background:#0a08068c;display:grid;place-items:center}
 .round svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#snd{position:fixed;top:12px;left:12px;z-index:9}#snd .off{display:none}#snd[aria-pressed=false] .on{display:none}#snd[aria-pressed=false] .off{display:inline}
+#tools{position:fixed;top:12px;left:12px;z-index:9;display:flex;gap:8px;direction:ltr}#tools .pill{direction:rtl}#snd .off{display:none}#snd[aria-pressed=false] .on{display:none}#snd[aria-pressed=false] .off{display:inline}
 /* one photo, taken down and hung on its own rope */
 #view{position:fixed;inset:0;z-index:6;visibility:hidden;opacity:0;transition:opacity .55s,visibility 0s .55s;overflow:hidden;background:#120e0b}
 .open #view{visibility:visible;opacity:1;transition:opacity .55s}
 .glow{position:absolute;inset:-12%;background-size:cover;background-position:center;filter:blur(46px) brightness(.5) saturate(1.15);opacity:0;transition:opacity .9s}.glow.on{opacity:1}
-#rail{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;overscroll-behavior:contain}#rail::-webkit-scrollbar{display:none}
+#rail{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;overscroll-behavior:contain}#rail{background:repeating-linear-gradient(105deg,#e2d1ae 0 4px,#b59c70 4px 7px) 0 calc(var(--t,76px) - 26px)/100% 6px no-repeat}#rail::-webkit-scrollbar{display:none}
 .slide{position:relative;flex:none;height:100%;scroll-snap-align:center}
 .slide::before{content:"";position:absolute;top:calc(var(--t,76px) - 26px);left:0;right:-1px;height:6px;background:repeating-linear-gradient(105deg,#e2d1ae 0 4px,#b59c70 4px 7px);box-shadow:0 5px 7px #0007}
 .print{position:absolute;top:var(--t,76px);background:#f7f5f0;box-shadow:0 24px 50px #000a,0 3px 8px #0006;transform-origin:50% -24px;opacity:.38;transition:opacity .5s;cursor:pointer}
@@ -94,29 +86,30 @@ p,h1,h2{margin:0}
 .side .cap{inset-inline:auto 0;top:0;justify-content:center}.side .cap p{flex-direction:column;align-items:flex-start;gap:2px}.side .cap q{font-size:17px}
 .cap q{quotes:none;color:#4a4239;font:400 18px/1.6 Amiri,"Noto Naskh Arabic",serif;text-wrap:pretty}
 .print p{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#6a6257;font-size:14px;line-height:1.25}
-.print strong{font:400 30px/1.15 Rakkas,"IBM Plex Sans Arabic",serif;color:#a3301f}.print small{font-size:14px;white-space:nowrap}
+.print strong{font:400 30px/1.15 Rakkas,Amiri,serif;color:#a3301f}.print small{flex:none;font-size:16px;white-space:nowrap}.print strong{text-wrap:balance}
 .slide>i{position:absolute;top:calc(var(--t,76px) - 44px);width:12px;height:62px;border-radius:2px;background:linear-gradient(90deg,#8b5c33,#c99461 45%,#a97444 70%,#5d3a1d);box-shadow:3px 4px 6px #0007}
 .slide>i::after{content:"";position:absolute;inset:36px 0 auto;height:3px;background:#4a2d16}
-.pill{height:48px;padding:0 18px 0 14px;border-radius:24px;background:#0a08068c;display:flex;align-items:center;gap:9px;font-weight:500;font-size:16px;white-space:nowrap}
+.pill{height:48px;padding:0 18px 0 14px;border-radius:24px;background:#0a08068c;display:flex;align-items:center;gap:9px;font-size:19px;line-height:1;white-space:nowrap}
 .pill svg{width:22px;height:22px;flex:none;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .round:hover,.pill:hover{background:#0a0806cc}
-#full{position:fixed;top:12px;left:68px;z-index:9}#full .ex{display:none}#full[aria-pressed=true] .out{display:none}#full[aria-pressed=true] .ex{display:inline}
+#move[aria-pressed=true]{padding:0;width:48px;justify-content:center}#move[aria-pressed=true] .off,#move[aria-pressed=true] span{display:none}#full .ex{display:none}#full[aria-pressed=true] .out{display:none}#full[aria-pressed=true] .ex{display:inline}
 #big{position:absolute;top:12px;right:68px;z-index:2}.slide.now .print{cursor:zoom-in!important}
+@media(max-width:360px){#big{padding:0;width:48px;justify-content:center}#big span{display:none}}
 /* the photo alone, as large as the screen allows */
 #zoom{position:fixed;inset:0;z-index:10;background:#0b0a09;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s;touch-action:none;overflow:hidden;overflow:clip;contain:strict;cursor:zoom-in}
 #zoom.on{visibility:visible;opacity:1;transition:opacity .3s}#zoom.deep{cursor:grab}#zoom.deep:active{cursor:grabbing}
 #zoom img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none}
 #zoom .round{position:absolute;z-index:1}#zout{top:12px;right:12px}#zless{bottom:18px;left:calc(50% - 54px)}#zmore{bottom:18px;left:calc(50% + 6px)}
 #note{position:fixed;inset-inline:0;top:72px;margin:auto;width:max-content;max-width:88vw;z-index:11;background:#0a0806d9;padding:10px 18px;border-radius:22px;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}#note.on{opacity:1}
-@media(max-width:480px){#full{padding:0;width:48px;justify-content:center}#full span{display:none}}
+@media(max-width:480px){#tools .pill{padding:0;width:48px;justify-content:center}#tools .pill span{display:none}}
 #shut{position:absolute;top:12px;right:12px;z-index:2}
 .fly{position:fixed!important;top:0!important;left:0!important;z-index:8;opacity:1!important;transform-origin:0 0!important;transition:none!important;pointer-events:none;will-change:transform}
 .fly .cap{animation:ink .6s .25s both}@keyframes ink{from{opacity:0}}
 .open #line,.open #hint{opacity:0;transform:translateY(40px);pointer-events:none}.open #line button{pointer-events:none}
-@media(max-width:480px){.print strong{font-size:25px}.cap q{font-size:17px}.cap{gap:3px}.print small{font-size:13px}}
+@media(max-width:480px){.print strong{font-size:25px}.cap q{font-size:17px}.cap{gap:3px}.print small{font-size:15px}}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #ff9fd0;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){#view,.print,.glow,#line,#hint{transition:none!important}.thing::after,.thing.hit::before,#hint b,.fly .cap{animation:none}}
+.still #view,.still .print,.still .glow,.still #line,.still #hint{transition:none!important}.still #hint b,.still .fly .cap{animation:none}
 </style>
 </head>
 <body>
@@ -126,22 +119,24 @@ p,h1,h2{margin:0}
 <section class="room" data-r="yard"><img src="rooms/yard.jpg" alt="" fetchpriority=high><div class="in"><div id="title" style="position:absolute"><h1 class="paint">القدس بعيون يافعاتها</h1>
 <div><p>عشرون صورة التقطتها يافعات من القدس، أعمارهن بين 12 و15 سنة تقريباً. تعلّمن التصوير الثابت ضمن مشروع «نمو»، إلى جانب صناعة الأفلام القصيرة والبودكاست، ليعبّرن عن أنفسهن وعن القضايا التي تهمّهن.</p>
 <small>تنفّذ المشروع مؤسسة الرؤيا الفلسطينية بالتعاون مع صندوق الأمم المتحدة للسكان (UNFPA).</small>
-<small>البيت مشهد متخيَّل مولّد بالذكاء الاصطناعي. الصور كما التقطتها اليافعات. العبارات تحت الصور غير منسوبة إليهن.</small><p class="logos"><img src="unfpa.svg" alt="شعار صندوق الأمم المتحدة للسكان"><img src="palvision.png" alt="شعار مؤسسة الرؤيا الفلسطينية"></p></div></div></div><div class="night"></div></section>
-<section class="room" data-r="doors"><img src="rooms/doors.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:780px;width:1200px;text-align:center;top:752px;font-size:132px;color:#7d2414;">أبواب</h2></div><div class="night"></div></section>
-<section class="room" data-r="stairs"><img src="rooms/stairs.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:240px;width:900px;text-align:center;top:775px;font-size:138px;color:#1d4a38;">أزقّة وحجارة</h2></div><div class="night"></div></section>
-<section class="room" data-r="homes"><img src="rooms/homes.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:1000px;width:866px;text-align:center;top:896px;font-size:132px;color:#7a1f38;">حارات وبيوت</h2></div><div class="night"></div></section>
-<section class="room" data-r="kitchen"><img src="rooms/kitchen.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:2150px;width:500px;text-align:center;top:770px;font-size:120px;color:#ffe3a3;mix-blend-mode:normal;transform:skewY(5deg)">نكهات البلد</h2></div><div class="night"></div></section>
-<section class="room" data-r="girls"><img src="rooms/girls.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:760px;width:520px;text-align:center;top:668px;font-size:124px;color:#7a1535;">تفاصيل</h2></div><div class="night"></div></section>
-<section class="room" data-r="roof"><img src="rooms/roof.jpg" alt="" loading=lazy><div class="in"></div><div class="night"></div></section>
+<small>البيت مشهد متخيَّل مولّد بالذكاء الاصطناعي. الصور كما التقطتها اليافعات. العبارات تحت الصور غير منسوبة إليهن.</small><p class="logos"><img src="unfpa.svg" alt="شعار صندوق الأمم المتحدة للسكان"><img src="palvision.png" alt="شعار مؤسسة الرؤيا الفلسطينية"></p></div></div></div></section>
+<section class="room" data-r="doors"><img src="rooms/doors.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:780px;width:1200px;text-align:center;top:752px;font-size:132px;color:#7d2414;">أبواب</h2></div></section>
+<section class="room" data-r="stairs"><img src="rooms/stairs.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:240px;width:900px;text-align:center;top:775px;font-size:138px;color:#1d4a38;">أزقّة وحجارة</h2></div></section>
+<section class="room" data-r="homes"><img src="rooms/homes.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:1000px;width:866px;text-align:center;top:896px;font-size:132px;color:#7a1f38;">حارات وبيوت</h2></div></section>
+<section class="room" data-r="kitchen"><img src="rooms/kitchen.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:2150px;width:500px;text-align:center;top:770px;font-size:120px;color:#ffe3a3;mix-blend-mode:normal;transform:skewY(5deg)">نكهات البلد</h2></div></section>
+<section class="room" data-r="girls"><img src="rooms/girls.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:760px;width:520px;text-align:center;top:668px;font-size:124px;color:#7a1535;">تفاصيل</h2></div></section>
+<section class="room" data-r="roof"><img src="rooms/roof.jpg" alt="" loading=lazy><div class="in"></div></section>
 </div>
 </main>
 <button id="hint">امشِ مع الحبل<b aria-hidden="true">←</b></button>
 <nav id="line" aria-label="مشاهد المعرض"></nav>
-<button id="snd" class="round" aria-pressed="false" aria-label="الموسيقى"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
-<button id="full" class="pill" aria-pressed="false" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="out" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="ex" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span>ملء الشاشة</span></button>
+<div id="tools"><button id="snd" class="round" aria-pressed="false" aria-label="الموسيقى"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+<button id="move" class="pill" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h10a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7a2.200 2.200 0 1 1-2.200 2.200"/><path class="off" d="M4 3 20 21"/></svg><span></span></button>
+<button id="full" class="pill" aria-pressed="false" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="out" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="ex" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span>ملء الشاشة</span></button></div>
+
 <audio id="oud" src="sound/oud.mp3" loop preload="none"></audio>
 <div id="view" role="dialog" aria-modal="true" aria-label="الصورة عن قرب" inert><div class="glow"></div><div class="glow"></div><div id="rail"></div>
-<button id="big" class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5 5M10.500 7.500v6M7.500 10.500h6"/></svg><span>كبّر</span></button>
+<button id="big" class="pill" aria-label="كبّر الصورة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5 5M10.500 7.500v6M7.500 10.500h6"/></svg><span>كبّر</span></button>
 <button id="shut" class="round" aria-label="أعد الصورة إلى الحبل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div id="zoom" role="dialog" aria-modal="true" aria-label="الصورة مكبّرة" inert><img alt=""><button id="zout" class="round" aria-label="إغلاق التكبير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><button id="zless" class="round" aria-label="تصغير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button id="zmore" class="round" aria-label="تكبير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div>
 <div id="note" role="status"></div>
@@ -185,9 +180,9 @@ girls:{4:box(1800,318,410,295),20:box(1390,250,290,412),3:box(850,318,410,295)}}
 // paper cards on the roof (not photos)
 const CARDS=[[box(1500,250,700,480),'<h2>شكراً لأنكم مشيتم مع الحبل</h2><p>عشرون صورة من القدس، كما رأتها يافعات مشروع «نمو».</p>'],
 [box(560,250,700,560),'<h2 style="font-size:68px">شركاء المشروع</h2><div style="display:flex;gap:34px;justify-content:center;align-items:center"><img src="unfpa.svg" alt="شعار صندوق الأمم المتحدة للسكان" style="position:static;height:62px"><img src="palvision.png" alt="شعار مؤسسة الرؤيا الفلسطينية" style="position:static;height:62px"></div><p>مؤسسة الرؤيا الفلسطينية<br>بالتعاون مع صندوق الأمم المتحدة للسكان (UNFPA)</p>']];
-// things that answer a tap: x, y, size, name, effect
-const THINGS={doors:[[1310,95,130,'اللمبة','dark']],kitchen:[[1300,45,130,'اللمبة','dark']],girls:[[655,840,130,'الكاميرا','flash'],[1660,800,130,'المصباح','dark']]};
-const $=i=>document.getElementById(i),walk=$('walk'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),walk=$('walk'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+let still=calm.matches;try{const m=localStorage.getItem('rope-motion');if(m)still=m==='off'}catch{}
+document.documentElement.classList.toggle('still',still);
 // homography: rectangle w x h -> four corners, as a CSS matrix
 const matrix=(w,h,[a,b,c,d])=>{const dx1=b[0]-c[0],dx2=d[0]-c[0],sx=a[0]-b[0]+c[0]-d[0],dy1=b[1]-c[1],dy2=d[1]-c[1],sy=a[1]-b[1]+c[1]-d[1],z=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/z,v=(dx1*sy-sx*dy1)/z;
  return `matrix3d(${[(b[0]-a[0]+g*b[0])/w,(b[1]-a[1]+g*b[1])/w,0,g/w,(d[0]-a[0]+v*d[0])/h,(d[1]-a[1]+v*d[1])/h,0,v/h,0,0,1,0,a[0],a[1],0,1].join()})`};
@@ -205,8 +200,7 @@ for(const r in ROOMS){const el=document.querySelector(`[data-r=${r}]`),box=el.qu
  qs.sort((a,b)=>a[0][0]-b[0][0]);const at=(q,u)=>[q[0][0]+(q[1][0]-q[0][0])*u,q[0][1]+(q[1][1]-q[0][1])*u-30];let d='',p=[-20,qs[0][0][1]-60];d=`M${p}`;
  for(const q of qs){const a=at(q,.05),b=at(q,.95);d+=`Q${(p[0]+a[0])/2} ${(p[1]+a[1])/2+Math.min(46,(a[0]-p[0])*.09)} ${a}L${b}`;p=b}
  const e=r==='yard'?[1530,610]:[2740,qs[qs.length-1][1][1]-60];d+=`Q${(p[0]+e[0])/2} ${(p[1]+e[1])/2+Math.min(46,(e[0]-p[0])*.09)} ${e}`;
- svg.innerHTML=`<path d="${d}" fill="none" stroke="#0004" stroke-width="8" transform="translate(6 12)"/><path d="${d}" fill="none" stroke="#d9c6a0" stroke-width="7"/><path d="${d}" fill="none" stroke="#b89f73" stroke-width="7" stroke-dasharray="2 5"/>`;
- for(const[x,y,z,name,fx]of THINGS[r]||[]){const b=document.createElement('button');b.className='thing';b.style.cssText=`left:${x}px;top:${y}px;width:${z}px;height:${z}px`;b.setAttribute('aria-label',name);b.onclick=()=>{if(moved)return;b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');if(fx==='dark')el.classList.toggle('dark');if(fx==='flash'){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}};box.append(b)}}
+ svg.innerHTML=`<path d="${d}" fill="none" stroke="#0004" stroke-width="8" transform="translate(6 12)"/><path d="${d}" fill="none" stroke="#d9c6a0" stroke-width="7"/><path d="${d}" fill="none" stroke="#b89f73" stroke-width="7" stroke-dasharray="2 5"/>`;}
 let k=1,cur=-1,moved=false;const body=document.body;
 const fit=()=>{k=Math.max(innerHeight,560)/1530;document.documentElement.style.setProperty('--k',k)};
 fit();
@@ -241,7 +235,7 @@ const size=()=>{const W=innerWidth,H=innerHeight;top0=76;slides.forEach((o,i)=>{
  const[c,e]=o.s.querySelectorAll(':scope>i');c.style.left=gap+w*.06+'px';e.style.left=gap+w*.94-12+'px';if(i===0)o.s.style.marginInlineStart=Math.max(0,(W-w-2*gap)/2)+'px';if(i===slides.length-1)o.s.style.marginInlineEnd=Math.max(0,(W-w-2*gap)/2)+'px'})};
 const hoist=()=>{size();top0=76+Math.max(0,(innerHeight-76-Math.max(...slides.map(o=>o.h)))*.42);rail.style.setProperty('--t',top0+'px')};
 const centreOn=(i,smooth)=>{const b=slides[i].s.getBoundingClientRect();rail.scrollBy({left:b.left+b.width/2-innerWidth/2,behavior:smooth&&!still?'smooth':'instant'})};
-const mark=i=>{cur=i;slides.forEach((o,j)=>{o.s.classList.toggle('now',j===i);if(Math.abs(j-i)<=1&&!o.im.src)o.im.src=SRC(list[j].n)+'l.jpg'});g^=1;glows[g].style.backgroundImage=`url(${SRC(list[i].n)}m.jpg)`;glows[g].classList.add('on');glows[g^1].classList.remove('on')};
+const mark=i=>{cur=i;slides.forEach((o,j)=>{o.s.classList.toggle('now',j===i);if(Math.abs(j-i)<=1){if(!o.im.src)o.im.src=SRC(list[j].n)+'l.jpg'}else if(Math.abs(j-i)>2&&o.im.src)o.im.removeAttribute('src')});g^=1;glows[g].style.backgroundImage=`url(${SRC(list[i].n)}m.jpg)`;glows[g].classList.add('on');glows[g^1].classList.remove('on')};
 // the text can only be measured once its typeface has arrived
 document.fonts?.addEventListener?.("loadingdone",()=>{if(built){hoist();if(cur>=0)centreOn(cur,false)}});
 const go=i=>{if(slides[i])centreOn(i,true)};
@@ -311,16 +305,22 @@ addEventListener('resize',()=>{const f=walk.scrollLeft/k;fit();walk.scrollLeft=f
 lay();
 walk.addEventListener('dragstart',e=>e.preventDefault());
 // life: prints sway, more when you walk; rooms move only near you
-let lastS=walk.scrollLeft,lastR=0,wind=0;
+let swaying=0,lastS=walk.scrollLeft,lastR=0,wind=0;
 const sway=t=>{const v=walk.scrollLeft-lastS;lastS=walk.scrollLeft;wind+=(Math.max(-40,Math.min(40,v))-wind)*.12;const W=innerWidth;
  for(const p of sheets){const b=p.el.getBoundingClientRect();if(b.right<0||b.left>W)continue;const f=Math.min(1,400/p.w),to=Math.sin(t/1300+p.ph)*.55*f+Math.sin(t/470+p.ph*2)*.16*f-wind*.11*f;p.v+=(to-p.a)*.06;p.v*=.86;p.a+=p.v;p.inner.style.transform=`rotate(${p.a.toFixed(3)}deg) skewX(${(p.a*.7).toFixed(3)}deg)`}
  const rv=rail.scrollLeft-lastR;lastR=rail.scrollLeft;if(cur>=0)for(const o of slides){if(Math.abs(o.i-cur)>1)continue;const to=Math.sin(t/1500+o.i)*.22-Math.max(-60,Math.min(60,rv))*.07;o.v+=(to-o.r)*.05;o.v*=.88;o.r+=o.v;o.a.style.transform=`rotate(${o.r.toFixed(3)}deg)`}
- requestAnimationFrame(sway)};
-if(!still)requestAnimationFrame(sway);
+ swaying=!still&&requestAnimationFrame(sway)};
+if(!still)swaying=requestAnimationFrame(sway);
 const rooms=[...document.querySelectorAll('.room')].map(el=>{const r=el.dataset.r,v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';v.setAttribute('aria-hidden','true');v.addEventListener('playing',()=>v.classList.add('on'));el.querySelector('img').after(v);return{el,r,v}});
-const near=()=>{const W=innerWidth;for(const m of rooms){const b=m.el.getBoundingClientRect(),seen=Math.min(W,b.right)-Math.max(0,b.left),close=b.right>-W&&b.left<2*W;
-  if(!still){if(close&&!m.v.src)m.v.src=`rooms/${m.r}.mp4`;if(seen>0&&!document.hidden){if(m.v.paused)m.v.play().catch(()=>{})}else if(!m.v.paused)m.v.pause()}}};
+// prints, videos and big files further than one screen away are let go of
+const near=()=>{const W=innerWidth;for(const m of rooms){const b=m.el.getBoundingClientRect(),seen=Math.min(W,b.right)-Math.max(0,b.left),close=b.right>-W&&b.left<2*W;m.el.classList.toggle('far',!close);
+  if(!close&&m.v.src){m.v.classList.remove('on');m.v.pause();m.v.removeAttribute('src');m.v.load()}
+  if(!still){if(close&&!m.v.src)m.v.src=`rooms/${m.r}.mp4`;if(seen>0&&!document.hidden){if(m.v.paused)m.v.play().catch(()=>{})}else if(!m.v.paused)m.v.pause()}else if(!m.v.paused)m.v.pause()}};
+const move=$('move'),motion=on=>{still=!on;document.documentElement.classList.toggle('still',still);move.setAttribute('aria-pressed',on);move.lastElementChild.textContent='شغّل الحركة';move.title=on?'أوقف حركة المشاهد':'شغّل حركة المشاهد';move.setAttribute('aria-label',move.title);if(on&&!swaying)swaying=requestAnimationFrame(sway);near()};
+move.onclick=()=>{motion(still);try{localStorage.setItem('rope-motion',still?'off':'on')}catch{}};
+calm.addEventListener?.('change',()=>{try{if(localStorage.getItem('rope-motion'))return}catch{}motion(!calm.matches)});motion(!still);
 document.addEventListener('visibilitychange',near);
+addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('keys')});addEventListener('pointerdown',()=>document.documentElement.classList.remove('keys'));
 walk.addEventListener('scroll',near,{passive:true});addEventListener('resize',near);near();
 window.rope={open,shut,go,list,get at(){return cur}};
 }
