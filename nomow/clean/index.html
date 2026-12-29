@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>القدس بعيون يافعاتها</title>
+<meta name="description" content="عشرون صورة للقدس التقطتها يافعات من المدينة ضمن مشروع نمو. تنفيذ الرؤيا الفلسطينية، بدعم من UNFPA.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="القدس بعيون يافعاتها">
+<meta property="og:description" content="عشرون صورة للقدس التقطتها يافعات من المدينة ضمن مشروع نمو. تنفيذ الرؤيا الفلسطينية، بدعم من UNFPA.">
+<meta property="og:url" content="https://palvision.org/nomow/clean/">
+<meta property="og:image" content="https://palvision.org/nomow/clean/share.jpg?v=3">
+<link rel="canonical" href="https://palvision.org/nomow/clean/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<style>
+@font-face{font-family:"Rakkas";font-weight:400;font-display:swap;src:url(fonts/rakkas-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Rakkas";font-weight:400;font-display:swap;src:url(fonts/rakkas-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-200B,U+2010-206F,U+20AC}
+@font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(fonts/amiri-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-200B,U+2010-206F,U+20AC}
+@font-face{font-family:"Amiri";font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Amiri";font-weight:700;font-display:swap;src:url(fonts/amiri-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-200B,U+2010-206F,U+20AC}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#f3f3f1;color:#1d1d1b;font:18px/1.6 Amiri,"Noto Naskh Arabic","Times New Roman",serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+p,h1,h2,h3,dl,dd,figure{margin:0}
+h1,h2,h3{font-family:Rakkas,Amiri,serif;font-weight:400;color:#00646a}
+:focus-visible{outline:3px solid #1d1d1b;outline-offset:4px}
+/* one long wall and its floor */
+#hall{position:fixed;inset:0;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;--floor:max(74px,11vh);background:linear-gradient(to top,#c9c8c3,#dbdad6 calc(var(--floor) - 9px),#fff calc(var(--floor) - 9px),#fbfbfa calc(var(--floor) - 1px),#d2d1cc calc(var(--floor) - 1px),#e9e9e6 calc(var(--floor) + 1px),#f3f3f1 calc(var(--floor) + 90px),#fafaf9)}
+#hall::-webkit-scrollbar{display:none}
+@media(hover:none){#hall{scroll-snap-type:x proximity}.work,.wall{scroll-snap-align:center}}
+#hall.drag{cursor:grabbing;user-select:none}
+.wall,.work{flex:none;display:flex;flex-direction:column;justify-content:center;padding:64px 0 calc(var(--floor) + 14px)}
+.wall{width:min(88vw,560px);padding-inline:24px 0;margin-inline-end:clamp(28px,7vw,120px)}
+.wall h1{font-size:clamp(46px,min(13vw,9.5vh),84px);line-height:1.08;text-wrap:balance}
+.wall>p{font-size:clamp(17px,2.5vh,21px);margin-top:16px;max-width:31em;text-wrap:pretty}
+.wall>p+p{margin-top:8px}
+.credit{margin-top:clamp(18px,4vh,40px)}.credit h2{font-size:30px;line-height:1.2;display:flex;align-items:center;gap:10px}.credit h2 img{height:58px}
+.credit dl{display:flex;gap:26px;margin-top:12px}.credit dt{font-size:16px;color:#55544f}.credit dd{height:34px;display:flex;align-items:center}
+.credit img{display:block;height:25px;width:auto}.credit .un{height:34px}
+.work{margin-inline-end:clamp(34px,9vw,150px)}
+.work button{display:block;width:var(--w);aspect-ratio:var(--r);background:#dcdbd7;box-shadow:0 1px 2px #0004,0 14px 26px -8px #0005;cursor:zoom-in}
+.work img,#all img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.work{--h:min(66vh,calc(100vh - 250px));--w:min(calc(var(--h)*var(--r)),88vw,980px)}
+@supports(height:1dvh){.work{--h:min(66dvh,calc(100dvh - 250px))}}
+figcaption{width:var(--w);min-width:min(270px,80vw);margin-top:16px}
+figcaption h3{font-size:26px;line-height:1.2}figcaption p{font-size:18px;line-height:1.5;margin-top:3px;text-wrap:pretty}
+.last{margin-inline-end:0;width:min(100vw,560px);padding-inline:24px}
+/* controls stand on the floor, away from the photos */
+#bar{position:fixed;inset-inline:0;bottom:0;height:max(74px,11vh);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 max(14px,env(safe-area-inset-left));pointer-events:none}
+#bar>div{display:flex;align-items:center;gap:4px}#bar button{pointer-events:auto}
+.round,.pill{height:46px;min-width:46px;display:inline-grid;place-items:center;border-radius:23px}
+.pill{padding:0 18px;background:#1d1d1b;color:#fff;font-size:18px}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+#snd .off{display:none}#snd[aria-pressed=false] .on{display:none}#snd[aria-pressed=false] .off{display:block}
+#num{min-width:76px;text-align:center;font-size:17px}
+button[disabled]{opacity:.3}
+/* every photo at once */
+#all{position:fixed;inset:0;overflow-y:auto;background:#f3f3f1;padding:18px max(16px,3vw) 100px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s;z-index:3}
+#all.on,#see.on{visibility:visible;opacity:1}
+#all header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}#all h2{font-size:32px}
+#grid{display:flex;flex-wrap:wrap;gap:12px}#grid::after{content:"";flex:1e4 0 0}
+#grid button{height:clamp(118px,21vh,210px);aspect-ratio:var(--r);flex:var(--r) 1 auto;box-shadow:0 1px 2px #0004,0 6px 12px -5px #0005}
+/* one photo, as large as the screen allows */
+#see{position:fixed;inset:0;background:#111110;color:#fff;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s;z-index:4;touch-action:none;overflow:hidden}
+#see img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+#see .round{position:absolute;background:#111110c0;z-index:1}#x{top:12px;right:12px}
+#see p{position:absolute;inset-inline:0;bottom:0;padding:34px 20px max(16px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(to top,#111110e6,#11111000);pointer-events:none;transition:opacity .2s}#see.deep p{opacity:0}
+#see strong{display:block;font:400 25px/1.25 Rakkas,Amiri,serif}
+#sn,#sp{top:calc(50% - 23px)}#sn{left:12px}#sp{right:12px}@media(hover:none){#sn,#sp{display:none}}
+@media(max-height:480px){.wall{width:min(88vw,720px);padding-top:16px}.work{padding-top:14px;--h:calc(100vh - 170px)}.wall h1{font-size:34px}.wall>p{font-size:15px;margin-top:4px}.credit{margin-top:8px}.credit h2{font-size:19px}.credit h2 img{height:30px}.credit dl{margin-top:2px}#hall{--floor:54px}#bar{height:54px}figcaption{margin-top:6px}figcaption h3{font-size:20px}figcaption p{font-size:15px;margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="hall" tabindex="-1">
+<section class="wall"><h1>القدس بعيون يافعاتها</h1>
+<p>عشرون صورة التقطتها يافعات من القدس، أعمارهن بين 12 و15 سنة تقريباً.</p>
+<p>في مشروع نمو، استخدمت مجموعة من اليافعات من مدينة القدس الأدوات الرقمية والإعلامية للتعبير عن أفكارهن وتجاربهن.</p>
+<div class="credit"><h2><img src="nomow.png" alt="">مشروع نمو</h2><dl><div><dt>تنفيذ الرؤيا الفلسطينية</dt><dd><img src="palvision.png" alt="الرؤيا الفلسطينية" width="300" height="69"></dd></div><div><dt>بدعم من UNFPA</dt><dd><img class="un" src="unfpa.svg" alt="صندوق الأمم المتحدة للسكان UNFPA"></dd></div></dl></div></section>
+<section class="wall last"><h2 style="font-size:44px;line-height:1.15">شكراً لزيارتكم</h2><div class="credit"><h2><img src="nomow.png" alt="">مشروع نمو</h2><dl><div><dt>تنفيذ الرؤيا الفلسطينية</dt><dd><img src="palvision.png" alt="الرؤيا الفلسطينية" width="300" height="69"></dd></div><div><dt>بدعم من UNFPA</dt><dd><img class="un" src="unfpa.svg" alt="صندوق الأمم المتحدة للسكان UNFPA"></dd></div></dl></div></section>
+</main>
+<nav id="bar" aria-label="المعرض"><div><button class="pill" id="every">كل الصور</button></div>
+<div><button class="round" id="prev" aria-label="السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span id="num" aria-live="polite"></span><button class="round" id="next" aria-label="التالية"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+<div><button class="round" id="snd" aria-pressed="false" aria-label="الموسيقى"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div></nav>
+<div id="all" inert><header><h2>كل الصور</h2><button class="round" id="ax" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="grid"></div></div>
+<div id="see" role="dialog" aria-label="الصورة كبيرة" inert><img alt=""><p><strong></strong><span></span></p><button class="round" id="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="round" id="sp" aria-label="السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="round" id="sn" aria-label="التالية"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+<audio id="oud" src="sound/oud.mp3" loop preload="none"></audio>
+<script>
+{
+const CAPS={8:'بوابة السوق تحت أزهار الجهنمية',9:'باب العامود',10:'باب المرحلة السادسة',11:'زيتون عند السور',14:'مسجد الديسي',15:'باب خشبي مزخرف',16:'نافذتان في جدار قديم',18:'من خلف البوابة',19:'الشباك الحجري',7:'عيون سلوان',5:'الأقصى من بين البيوت',6:'جدار ملوّن ودراجات',12:'شارع بطن الهوى',13:'زقاق وقنطرة',1:'صاحب محل الكنافة',2:'كنافة عن قرب',4:'مطرة وسط الركام',3:'أيقونة وأزهار',20:'مصلّى حجري',17:'استراحة في الظل'};
+// one line of text per photo; delete a line and that photo shows its name only
+const QUOTES={
+1:'في ناس بتحب شغلها، وبتعمله كل يوم من قلبها.',
+2:'هالطعم بعرفه سيدي، وبعرفه أنا.',
+3:'كل واحد بصلّي بطريقته، وكلنا بنتمنى الخير.',
+4:'البيت ممكن ينهدم، بس حبنا لبلدنا بضل.',
+5:'إشي بنشوفه كل يوم، وغيرنا بيحلم يشوفه مرة.',
+6:'لوّنّا الحيط عشان الكل يعرف إنه في ناس عايشة هون.',
+7:'الحارة رسمت عيون كبيرة، عشان نوقف ونشوفها.',
+8:'السوق حلو بناسه، ومن غيرهم بيصير فاضي.',
+9:'من هون مرق سيدي، ومن هون بمرق أنا.',
+10:'ست ساعدت إنسان موجوع، ولليوم الناس بتتذكرها.',
+11:'الزيتونة بتكبر شوي شوي، بس بتعيش كثير.',
+12:'أحلى طريق هو الطريق اللي بيرجّعك ع البيت.',
+13:'قبلنا ناس كثير مشيت هون، وبعدنا ناس كثير رح تمشي.',
+14:'بنمرق من جنبه كل يوم. مرة وحدة، خلينا نوقف ونقرأ اسمه.',
+15:'ورا كل باب في قصة. اسأل عشان تعرفها.',
+16:'المكان قديم ومكسّر، بس لسا بنشوف منه السما.',
+17:'في ناس بنمرق من جنبها كل يوم. لا تمرق كأنك ما شفتهم.',
+18:'الباب مسكّر، بس لسا بنقدر نشوف ونتذكر.',
+19:'ما بنعرف مين عمل هالشباك، بس شغله الحلو لسا موجود.',
+20:'أحيانًا كل اللي بنحتاجه شوية هدوء.'
+};
+const ORDER=[8,11,17,10,9,15,14,18,12,13,16,19,5,7,6,1,2,4,20,3],TALL=new Set([8,10,13,15,16,18,19,20]),WIDE={4:16/9,7:2000/1193};
+const $=i=>document.getElementById(i),hall=$('hall'),see=$('see'),big=see.querySelector('img'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const src=(n,s)=>`photos/${String(n).padStart(2,'0')}-${s}.jpg`,ratio=n=>TALL.has(n)?2/3:WIDE[n]||1.5;
+let dragged=false,at=-1,cur=-1;
+const works=ORDER.map((n,i)=>{const f=document.createElement('figure');f.className='work';f.style.setProperty('--r',ratio(n));
+ f.innerHTML=`<button aria-label="${CAPS[n]}. اعرض الصورة كبيرة"><img alt="${CAPS[n]}" src="${src(n,'m')}" srcset="${src(n,'m')} ${TALL.has(n)?734:1100}w, ${src(n,'l')} ${TALL.has(n)?1334:2000}w" sizes="(max-width:700px) 88vw, 980px" ${i>2?'loading="lazy"':''}></button><figcaption><h3>${CAPS[n]}</h3>${QUOTES[n]?`<p>${QUOTES[n]}</p>`:''}</figcaption>`;
+ hall.insertBefore(f,hall.lastElementChild);f.firstChild.onclick=()=>{if(!dragged)show(i)};f.firstChild.onfocus=e=>{if(e.target.matches(':focus-visible'))go(i)};
+ const b=document.createElement('button');b.style.setProperty('--r',ratio(n));b.setAttribute('aria-label',CAPS[n]);b.innerHTML=`<img alt="" loading="lazy" src="${src(n,'m')}">`;b.onclick=()=>{every(false);go(i,false)};$('grid').append(b);return f});
+const stops=[hall.firstElementChild,...works,hall.lastElementChild];
+const go=(i,smooth=true)=>{const b=stops[Math.max(0,Math.min(stops.length-1,i+1))].getBoundingClientRect();hall.scrollBy({left:b.left+b.width/2-innerWidth/2,behavior:smooth&&!calm?'smooth':'instant'})};
+const where=()=>{let best=0,d=1e9;stops.forEach((s,i)=>{const b=s.getBoundingClientRect(),q=Math.abs(b.left+b.width/2-innerWidth/2);if(q<d){d=q;best=i}});
+ const end=Math.abs(hall.scrollLeft);if(end<4)best=0;else if(end>hall.scrollWidth-hall.clientWidth-4)best=stops.length-1;at=best-1;$('num').textContent=at>=0&&at<works.length?`${at+1} من ${works.length}`:'';$('prev').disabled=at<0;$('next').disabled=at>=works.length};
+hall.addEventListener('scroll',where,{passive:true});addEventListener('resize',where);where();document.fonts?.ready.then(where);
+$('next').onclick=()=>go(at+1);$('prev').onclick=()=>go(at-1);
+hall.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();hall.scrollLeft-=e.deltaY*(e.deltaMode?30:1)}},{passive:false});
+hall.addEventListener('dragstart',e=>e.preventDefault());
+let d=null;hall.addEventListener('pointerdown',e=>{dragged=false;if(e.pointerType==='mouse'&&!e.button)d={x:e.clientX,s:hall.scrollLeft}});
+addEventListener('pointermove',e=>{if(!d)return;const x=e.clientX-d.x;if(!dragged&&Math.abs(x)<6)return;dragged=true;hall.classList.add('drag');hall.scrollLeft=d.s-x});
+addEventListener('pointerup',()=>{if(d){d=null;hall.classList.remove('drag');setTimeout(()=>dragged=false)}});
+const every=on=>{$('all').classList.toggle('on',on);$('all').inert=!on;hall.inert=$('bar').inert=on;(on?$('ax'):$('every')).focus({preventScroll:true})};
+$('every').onclick=()=>every(true);$('ax').onclick=()=>every(false);
+// the large view: pinch, wheel, double tap; swipe to the next, pull down to close
+const Z={x:0,y:0,s:1,min:1,max:5,w:1,h:1,
+ put(){const W=innerWidth,H=innerHeight,w=this.w*this.s,h=this.h*this.s;this.x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,this.x));this.y=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,this.y));big.style.transform=`translate(${this.x}px,${this.y}px) scale(${this.s})`;see.classList.toggle('deep',this.s>this.min*1.01)},
+ to(s,cx,cy){s=Math.max(this.min,Math.min(this.max,s));this.x=cx-(cx-this.x)*s/this.s;this.y=cy-(cy-this.y)*s/this.s;this.s=s;this.put()},
+ fit(){this.min=this.s=Math.min(innerWidth/this.w,innerHeight/this.h);this.max=Math.max(this.min*5,innerHeight/this.h*3);this.put()}};
+const show=i=>{if(i<0||i>=works.length)return;cur=i;const n=ORDER[i];Z.w=1000*ratio(n);Z.h=1000;big.style.cssText=`width:${Z.w}px;height:1000px;background:center/cover url(${src(n,'m')})`;big.src=src(n,'l');big.alt=CAPS[n];see.querySelector('strong').textContent=CAPS[n];see.querySelector('span').textContent=QUOTES[n]||'';Z.fit();$('sp').disabled=!i;$('sn').disabled=i===works.length-1;
+ if(!see.classList.contains('on')){see.classList.add('on');see.inert=false;hall.inert=$('bar').inert=true;$('x').focus({preventScroll:true})}go(i,false)};
+const hide=()=>{if(cur<0)return;const i=cur;cur=-1;see.classList.remove('on');see.inert=true;hall.inert=$('bar').inert=false;works[i].firstChild.focus({preventScroll:true})};
+$('x').onclick=hide;$('sn').onclick=()=>show(cur+1);$('sp').onclick=()=>show(cur-1);
+const pts=new Map;let start=null,tap=0,many=false;
+see.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;try{see.setPointerCapture(e.pointerId)}catch{}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1){start=[e.clientX,e.clientY];many=false}else many=true});
+see.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];if(pts.size===2){const q=[...pts].find(([k])=>k!==e.pointerId)[1],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(n[0]-q[0],n[1]-q[1]);Z.x+=(n[0]-o[0])/2;Z.y+=(n[1]-o[1])/2;Z.to(Z.s*b/Math.max(1,a),(n[0]+q[0])/2,(n[1]+q[1])/2)}else if(Z.s>Z.min*1.01){Z.x+=n[0]-o[0];Z.y+=n[1]-o[1];Z.put()}pts.set(e.pointerId,n)});
+for(const t of['pointerup','pointercancel'])see.addEventListener(t,e=>{if(!pts.delete(e.pointerId)||pts.size||many||t==='pointercancel')return;const x=e.clientX-start[0],y=e.clientY-start[1];
+ if(Math.hypot(x,y)>12){tap=0;if(Z.s<=Z.min*1.01){if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y))show(cur+(x>0?1:-1));else if(y>70)hide()}return}
+ if(e.timeStamp-tap<320){tap=0;Z.to(Z.s>Z.min*1.01?Z.min:Z.min*2.5,e.clientX,e.clientY)}else tap=e.timeStamp});
+see.addEventListener('wheel',e=>{e.preventDefault();Z.to(Z.s*Math.exp(-e.deltaY*(e.deltaMode?.05:.002)),e.clientX,e.clientY)},{passive:false});
+addEventListener('resize',()=>{if(cur>=0)Z.fit()});
+addEventListener('keydown',e=>{const k=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(e.key==='Escape'){if(cur>=0)hide();else if($('all').classList.contains('on'))every(false)}else if(k&&!$('all').classList.contains('on')){e.preventDefault();cur>=0?show(cur+k):go(at+k)}});
+// one oud track; browsers allow it only after a tap
+const oud=$('oud'),snd=$('snd');let want=true,ramp=0;try{want=localStorage.getItem('rope-music')!=='off'}catch{}
+const vol=to=>{cancelAnimationFrame(ramp);const from=oud.volume,t0=performance.now(),f=t=>{const u=Math.max(0,Math.min(1,(t-t0)/1400));oud.volume=Math.max(0,Math.min(1,from+(to-from)*u));if(u<1)ramp=requestAnimationFrame(f);else if(!to)oud.pause()};ramp=requestAnimationFrame(f)};
+const play=()=>{if(!want||document.hidden)return;if(oud.paused)oud.volume=0;oud.play().then(()=>{snd.setAttribute('aria-pressed','true');vol(.8)}).catch(()=>{})};
+snd.onclick=()=>{want=snd.getAttribute('aria-pressed')!=='true';try{localStorage.setItem('rope-music',want?'on':'off')}catch{}if(want)play();else{snd.setAttribute('aria-pressed','false');vol(0)}};
+for(const t of['click','touchend','keydown'])document.addEventListener(t,e=>{if(oud.paused&&!snd.contains(e.target))play()},{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)oud.pause();else if(snd.getAttribute('aria-pressed')==='true')play()});
+}
+</script>
+</body>
+</html>
