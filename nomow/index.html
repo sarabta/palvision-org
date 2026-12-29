@@ -13,6 +13,8 @@
 <link rel="canonical" href="https://palvision.org/nomow/">
 <link rel="icon" href="icon.png">
 <style>
+@font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(fonts/amiri-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-200B,U+2010-206F,U+20AC}
 @font-face{font-family:"Rakkas";font-weight:400;font-display:swap;src:url(fonts/rakkas-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:"Rakkas";font-weight:400;font-display:swap;src:url(fonts/rakkas-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-200B,U+2010-206F,U+20AC}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
@@ -88,11 +90,11 @@ p,h1,h2{margin:0}
 .print{position:absolute;top:var(--t,76px);background:#f7f5f0;box-shadow:0 24px 50px #000a,0 3px 8px #0006;transform-origin:50% -24px;opacity:.38;transition:opacity .5s;cursor:pointer}
 .slide.now .print{opacity:1;cursor:default}.slide.wait .print,.slide.wait>i{visibility:hidden}
 .print img{position:absolute;display:block;-webkit-user-drag:none}
-.cap{position:absolute;inset-inline:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.side .cap{inset-inline:auto 0;top:0;justify-content:center}.side .cap p{flex-direction:column;align-items:flex-start;gap:4px}.side .cap b{font-size:18px}
-.cap b{color:#2b2620;font-size:23px;line-height:1.45;font-weight:500;text-wrap:balance}
+.cap{position:absolute;inset-inline:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.side .cap{inset-inline:auto 0;top:0;justify-content:center}.side .cap p{flex-direction:column;align-items:flex-start;gap:2px}.side .cap q{font-size:17px}
+.cap q{quotes:none;color:#4a4239;font:400 18px/1.6 Amiri,"Noto Naskh Arabic",serif;text-wrap:pretty}
 .print p{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#6a6257;font-size:14px;line-height:1.25}
-.print strong{font:400 27px/1.05 Rakkas,"IBM Plex Sans Arabic",serif;color:#a3301f}.print small{font-size:14px;white-space:nowrap}
+.print strong{font:400 30px/1.15 Rakkas,"IBM Plex Sans Arabic",serif;color:#a3301f}.print small{font-size:14px;white-space:nowrap}
 .slide>i{position:absolute;top:calc(var(--t,76px) - 44px);width:12px;height:62px;border-radius:2px;background:linear-gradient(90deg,#8b5c33,#c99461 45%,#a97444 70%,#5d3a1d);box-shadow:3px 4px 6px #0007}
 .slide>i::after{content:"";position:absolute;inset:36px 0 auto;height:3px;background:#4a2d16}
 .pill{height:48px;padding:0 18px 0 14px;border-radius:24px;background:#0a08068c;display:flex;align-items:center;gap:9px;font-weight:500;font-size:16px;white-space:nowrap}
@@ -111,7 +113,7 @@ p,h1,h2{margin:0}
 .fly{position:fixed!important;top:0!important;left:0!important;z-index:8;opacity:1!important;transform-origin:0 0!important;transition:none!important;pointer-events:none;will-change:transform}
 .fly .cap{animation:ink .6s .25s both}@keyframes ink{from{opacity:0}}
 .open #line,.open #hint{opacity:0;transform:translateY(40px);pointer-events:none}.open #line button{pointer-events:none}
-@media(max-width:480px){.print strong{font-size:21px}.cap b{font-size:19px}.cap{gap:6px}.print small{font-size:13px}}
+@media(max-width:480px){.print strong{font-size:25px}.cap q{font-size:17px}.cap{gap:3px}.print small{font-size:13px}}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #ff9fd0;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#view,.print,.glow,#line,#hint{transition:none!important}.thing::after,.thing.hit::before,#hint b,.fly .cap{animation:none}}
@@ -228,7 +230,7 @@ const where=()=>{const m=innerWidth/2,els=document.querySelectorAll('.room');let
 
 // ---- one photo on its own rope: swipe pulls the rope
 const rail=$('rail'),view=$('view'),glows=[...document.querySelectorAll('.glow')];let g=0,built=false,top0=76;
-const slides=list.map((p,i)=>{const s=document.createElement('div');s.className='slide';s.innerHTML=`<div class="print"><img alt="${CAPS[p.n]}"><div class="cap">${QUOTES[p.n]?`<b>${QUOTES[p.n]}</b>`:""}<p><strong>${CAPS[p.n]}</strong><small>${ROOMS[p.r][0]}، ${i+1} من ${list.length}</small></p></div></div><i></i><i></i>`;
+const slides=list.map((p,i)=>{const s=document.createElement('div');s.className='slide';s.innerHTML=`<div class="print"><img alt="${CAPS[p.n]}"><div class="cap"><p><strong>${CAPS[p.n]}</strong><small>${ROOMS[p.r][0]}، ${i+1} من ${list.length}</small></p>${QUOTES[p.n]?`<q>${QUOTES[p.n]}</q>`:""}</div></div><i></i><i></i>`;
  const a=s.firstChild;a.onclick=e=>{e.stopPropagation();i===cur?magnify():go(i)};rail.append(s);return{s,a,im:a.querySelector('img'),i,v:0,r:0}});
 rail.onclick=()=>shut();
 const size=()=>{const W=innerWidth,H=innerHeight;top0=76;slides.forEach((o,i)=>{const p=list[i],R=p.port?2/3:RATIO[p.n]||1.5,m=Math.max(10,Math.min(20,W*.02)),gap=W<480?W*.025:W*.045,wide=(Math.min(W*(W<480?.91:.86),1500)-2*m)/R,C=o.a.lastChild;let cap=62,ph,pw,w;
@@ -240,6 +242,8 @@ const size=()=>{const W=innerWidth,H=innerHeight;top0=76;slides.forEach((o,i)=>{
 const hoist=()=>{size();top0=76+Math.max(0,(innerHeight-76-Math.max(...slides.map(o=>o.h)))*.42);rail.style.setProperty('--t',top0+'px')};
 const centreOn=(i,smooth)=>{const b=slides[i].s.getBoundingClientRect();rail.scrollBy({left:b.left+b.width/2-innerWidth/2,behavior:smooth&&!still?'smooth':'instant'})};
 const mark=i=>{cur=i;slides.forEach((o,j)=>{o.s.classList.toggle('now',j===i);if(Math.abs(j-i)<=1&&!o.im.src)o.im.src=SRC(list[j].n)+'l.jpg'});g^=1;glows[g].style.backgroundImage=`url(${SRC(list[i].n)}m.jpg)`;glows[g].classList.add('on');glows[g^1].classList.remove('on')};
+// the text can only be measured once its typeface has arrived
+document.fonts?.addEventListener?.("loadingdone",()=>{if(built){hoist();if(cur>=0)centreOn(cur,false)}});
 const go=i=>{if(slides[i])centreOn(i,true)};
 const corners=o=>{const b=o.s.getBoundingClientRect(),x=b.left+parseFloat(o.a.style.left);return[[x,top0],[x+o.w,top0],[x+o.w,top0+o.h],[x,top0+o.h]]};
 let flying=null;
