@@ -42,7 +42,7 @@ p,h1,h2{margin:0}
 .sheet>button,.sheet>.card{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% -30px;background:#f7f5f0;box-shadow:0 14px 22px #0006,0 2px 4px #0004;}
 .far .in{visibility:hidden}.keys .far .in{visibility:visible}
 .sheet>button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0002 0,#0000 9%,#0000 80%,#0000001c)}
-.sheet img,.print img{background-color:#e4ddcf}
+.sheet img:not([src="unfpa.svg"],[src="palvision.png"]),.print img{background-color:#e4ddcf}
 .sheet img{position:absolute;pointer-events:none;-webkit-user-drag:none}
 .sheet.gone>button{opacity:0}
 .sheet>i{position:absolute;top:-52px;width:14px;height:78px;border-radius:2px;background:linear-gradient(90deg,#8b5c33,#c08a55 45%,#a97444 70%,#5d3a1d);box-shadow:3px 4px 5px #0005;pointer-events:none}
@@ -121,7 +121,7 @@ p,h1,h2{margin:0}
 <section class="room" data-r="yard"><img src="rooms/yard.jpg" alt="" fetchpriority=high><div class="in"><div id="title" style="position:absolute"><h1 class="paint">القدس بعيون يافعاتها</h1>
 <div><p>عشرون صورة التقطتها يافعات من القدس، أعمارهن بين 12 و15 سنة تقريباً. تعلّمن التصوير الثابت ضمن مشروع «نمو»، إلى جانب صناعة الأفلام القصيرة والبودكاست، ليعبّرن عن أنفسهن وعن القضايا التي تهمّهن.</p>
 <small>تنفّذ المشروع مؤسسة الرؤيا الفلسطينية بالتعاون مع صندوق الأمم المتحدة للسكان (UNFPA).</small>
-<small>البيت مشهد متخيَّل مولّد بالذكاء الاصطناعي. الصور كما التقطتها اليافعات. العبارات تحت الصور غير منسوبة إليهن.</small><p class="logos"><img src="unfpa.svg" alt="شعار صندوق الأمم المتحدة للسكان"><img src="palvision.png" alt="شعار مؤسسة الرؤيا الفلسطينية"></p></div></div></div></section>
+<p class="logos"><img src="unfpa.svg" alt="شعار صندوق الأمم المتحدة للسكان"><img src="palvision.png" alt="شعار مؤسسة الرؤيا الفلسطينية"></p></div></div></div></section>
 <section class="room" data-r="doors"><img src="rooms/doors.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:780px;width:1200px;text-align:center;top:752px;font-size:132px;color:#7d2414;">أبواب</h2></div></section>
 <section class="room" data-r="stairs"><img src="rooms/stairs.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:240px;width:900px;text-align:center;top:775px;font-size:138px;color:#1d4a38;">أزقّة وحجارة</h2></div></section>
 <section class="room" data-r="homes"><img src="rooms/homes.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:1000px;width:866px;text-align:center;top:896px;font-size:132px;color:#7a1f38;">حارات وبيوت</h2></div></section>
@@ -146,7 +146,7 @@ p,h1,h2{margin:0}
 // Edit photo titles here. Order is the order along the rope, right to left.
 const ROOMS={yard:['الحوش',[8,11,17]],doors:['أبواب',[10,9,15,14,18]],stairs:['أزقّة وحجارة',[12,13,16,19]],homes:['حارات وبيوت',[5,7,6]],kitchen:['نكهات البلد',[1,2]],girls:['تفاصيل',[4,20,3]],roof:['السطح',[]]};
 const CAPS={8:'بوابة السوق تحت أزهار الجهنمية',9:'باب العامود',10:'باب المرحلة السادسة',11:'زيتون عند السور',14:'مسجد الديسي',15:'باب خشبي مزخرف',16:'نافذتان في جدار قديم',18:'من خلف البوابة',19:'الشباك الحجري',7:'عيون سلوان',5:'الأقصى من بين البيوت',6:'جدار ملوّن ودراجات',12:'شارع بطن الهوى',13:'زقاق وقنطرة',1:'صاحب محل الكنافة',2:'كنافة عن قرب',4:'مطرة وسط الركام',3:'أيقونة وأزهار',20:'مصلّى حجري',17:'استراحة في الظل'};
-// one line of text per photo, worded by Anas and not attributed to the girls; delete a line and that photo shows its name only
+// one line of text per photo, delete a line and that photo shows its name only
 const QUOTES={
 1:'في ناس بتحب شغلها، وبتعمله كل يوم من قلبها.',
 2:'هالطعم بعرفه سيدي، وبعرفه أنا.',
