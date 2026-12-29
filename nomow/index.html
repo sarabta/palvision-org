@@ -88,7 +88,10 @@ p,h1,h2{margin:0}
 .print{position:absolute;top:var(--t,76px);background:#f7f5f0;box-shadow:0 24px 50px #000a,0 3px 8px #0006;transform-origin:50% -24px;opacity:.38;transition:opacity .5s;cursor:pointer}
 .slide.now .print{opacity:1;cursor:default}.slide.wait .print,.slide.wait>i{visibility:hidden}
 .print img{position:absolute;display:block;-webkit-user-drag:none}
-.print p{position:absolute;inset-inline:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:14px;color:#6a6257;font-size:14px;line-height:1.25}
+.cap{position:absolute;inset-inline:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.side .cap{inset-inline:auto 0;top:0;justify-content:center}.side .cap p{flex-direction:column;align-items:flex-start;gap:4px}.side .cap b{font-size:18px}
+.cap b{color:#2b2620;font-size:23px;line-height:1.45;font-weight:500;text-wrap:balance}
+.print p{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#6a6257;font-size:14px;line-height:1.25}
 .print strong{font:400 27px/1.05 Rakkas,"IBM Plex Sans Arabic",serif;color:#a3301f}.print small{font-size:14px;white-space:nowrap}
 .slide>i{position:absolute;top:calc(var(--t,76px) - 44px);width:12px;height:62px;border-radius:2px;background:linear-gradient(90deg,#8b5c33,#c99461 45%,#a97444 70%,#5d3a1d);box-shadow:3px 4px 6px #0007}
 .slide>i::after{content:"";position:absolute;inset:36px 0 auto;height:3px;background:#4a2d16}
@@ -106,12 +109,12 @@ p,h1,h2{margin:0}
 @media(max-width:480px){#full{padding:0;width:48px;justify-content:center}#full span{display:none}}
 #shut{position:absolute;top:12px;right:12px;z-index:2}
 .fly{position:fixed!important;top:0!important;left:0!important;z-index:8;opacity:1!important;transform-origin:0 0!important;transition:none!important;pointer-events:none;will-change:transform}
-.fly p{animation:ink .6s .25s both}@keyframes ink{from{opacity:0}}
+.fly .cap{animation:ink .6s .25s both}@keyframes ink{from{opacity:0}}
 .open #line,.open #hint{opacity:0;transform:translateY(40px);pointer-events:none}.open #line button{pointer-events:none}
-@media(max-width:480px){.print strong{font-size:22px}.print small{font-size:13px}}
+@media(max-width:480px){.print strong{font-size:21px}.cap b{font-size:19px}.cap{gap:6px}.print small{font-size:13px}}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #ff9fd0;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){#view,.print,.glow,#line,#hint{transition:none!important}.thing::after,.thing.hit::before,#hint b,.fly p{animation:none}}
+@media(prefers-reduced-motion:reduce){#view,.print,.glow,#line,#hint{transition:none!important}.thing::after,.thing.hit::before,#hint b,.fly .cap{animation:none}}
 </style>
 </head>
 <body>
@@ -121,7 +124,7 @@ p,h1,h2{margin:0}
 <section class="room" data-r="yard"><img src="rooms/yard.jpg" alt="" fetchpriority=high><div class="in"><div id="title" style="position:absolute"><h1 class="paint">القدس بعيون يافعاتها</h1>
 <div><p>عشرون صورة التقطتها يافعات من القدس، أعمارهن بين 12 و15 سنة تقريباً. تعلّمن التصوير الثابت ضمن مشروع «نمو»، إلى جانب صناعة الأفلام القصيرة والبودكاست، ليعبّرن عن أنفسهن وعن القضايا التي تهمّهن.</p>
 <small>تنفّذ المشروع مؤسسة الرؤيا الفلسطينية بالتعاون مع صندوق الأمم المتحدة للسكان (UNFPA).</small>
-<small>البيت مشهد متخيَّل مولّد بالذكاء الاصطناعي. الصور كما التقطتها اليافعات.</small><p class="logos"><img src="unfpa.svg" alt="شعار صندوق الأمم المتحدة للسكان"><img src="palvision.png" alt="شعار مؤسسة الرؤيا الفلسطينية"></p></div></div></div><div class="night"></div></section>
+<small>البيت مشهد متخيَّل مولّد بالذكاء الاصطناعي. الصور كما التقطتها اليافعات. العبارات تحت الصور غير منسوبة إليهن.</small><p class="logos"><img src="unfpa.svg" alt="شعار صندوق الأمم المتحدة للسكان"><img src="palvision.png" alt="شعار مؤسسة الرؤيا الفلسطينية"></p></div></div></div><div class="night"></div></section>
 <section class="room" data-r="doors"><img src="rooms/doors.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:780px;width:1200px;text-align:center;top:752px;font-size:132px;color:#7d2414;">أبواب</h2></div><div class="night"></div></section>
 <section class="room" data-r="stairs"><img src="rooms/stairs.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:240px;width:900px;text-align:center;top:775px;font-size:138px;color:#1d4a38;">أزقّة وحجارة</h2></div><div class="night"></div></section>
 <section class="room" data-r="homes"><img src="rooms/homes.jpg" alt="" loading=lazy><div class="in"><h2 class="paint" style="left:1000px;width:866px;text-align:center;top:896px;font-size:132px;color:#7a1f38;">حارات وبيوت</h2></div><div class="night"></div></section>
@@ -144,7 +147,29 @@ p,h1,h2{margin:0}
 {
 // Edit photo titles here. Order is the order along the rope, right to left.
 const ROOMS={yard:['الحوش',[8,11,17]],doors:['أبواب',[10,9,15,14,18]],stairs:['أزقّة وحجارة',[12,13,16,19]],homes:['حارات وبيوت',[5,7,6]],kitchen:['نكهات البلد',[1,2]],girls:['تفاصيل',[4,20,3]],roof:['السطح',[]]};
-const CAPS={8:'بوابة السوق تحت أزهار الجهنمية',9:'باب العامود',10:'باب المرحلة السادسة',11:'زيتون عند السور',14:'مسجد الديسي',15:'باب خشبي مزخرف',16:'نافذتان في جدار قديم',18:'من خلف البوابة',19:'شرفة حجرية',7:'بيوت على سفح الجبل',5:'السور من بين البيوت',6:'جدار ملوّن ودراجات',12:'شارع بطن الهوى',13:'زقاق وقنطرة',1:'صاحب محل الكنافة',2:'كنافة عن قرب',4:'مطرة وسط الركام',3:'أيقونة وأزهار',20:'مصلّى حجري',17:'استراحة في الظل'};
+const CAPS={8:'بوابة السوق تحت أزهار الجهنمية',9:'باب العامود',10:'باب المرحلة السادسة',11:'زيتون عند السور',14:'مسجد الديسي',15:'باب خشبي مزخرف',16:'نافذتان في جدار قديم',18:'من خلف البوابة',19:'الشباك الحجري',7:'عيون سلوان',5:'الأقصى من بين البيوت',6:'جدار ملوّن ودراجات',12:'شارع بطن الهوى',13:'زقاق وقنطرة',1:'صاحب محل الكنافة',2:'كنافة عن قرب',4:'مطرة وسط الركام',3:'أيقونة وأزهار',20:'مصلّى حجري',17:'استراحة في الظل'};
+// one line of text per photo, worded by Anas and not attributed to the girls; delete a line and that photo shows its name only
+const QUOTES={
+1:'في ناس بتحب شغلها، وبتعمله كل يوم من قلبها.',
+2:'هالطعم بعرفه سيدي، وبعرفه أنا.',
+3:'كل واحد بصلّي بطريقته، وكلنا بنتمنى الخير.',
+4:'البيت ممكن ينهدم، بس حبنا لبلدنا بضل.',
+5:'إشي بنشوفه كل يوم، وغيرنا بيحلم يشوفه مرة.',
+6:'لوّنّا الحيط عشان الكل يعرف إنه في ناس عايشة هون.',
+7:'الحارة رسمت عيون كبيرة، عشان نوقف ونشوفها.',
+8:'السوق حلو بناسه، ومن غيرهم بيصير فاضي.',
+9:'من هون مرق سيدي، ومن هون بمرق أنا.',
+10:'ست ساعدت إنسان موجوع، ولليوم الناس بتتذكرها.',
+11:'الزيتونة بتكبر شوي شوي، بس بتعيش كثير.',
+12:'أحلى طريق هو الطريق اللي بيرجّعك ع البيت.',
+13:'قبلنا ناس كثير مشيت هون، وبعدنا ناس كثير رح تمشي.',
+14:'بنمرق من جنبه كل يوم. مرة وحدة، خلينا نوقف ونقرأ اسمه.',
+15:'ورا كل باب في قصة. اسأل عشان تعرفها.',
+16:'المكان قديم ومكسّر، بس لسا بنشوف منه السما.',
+18:'الباب مسكّر، بس لسا بنقدر نشوف ونتذكر.',
+19:'ما بنعرف مين عمل هالشباك، بس شغله الحلو لسا موجود.',
+20:'أحيانًا كل اللي بنحتاجه شوية هدوء.'
+};
 const RATIO={4:4160/2340,7:4160/2481};
 // corners of each print inside its 2720 x 1530 room: box(x,y,width,height) on a flat wall, four corners on a side wall
 const box=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
@@ -202,11 +227,14 @@ const where=()=>{const m=innerWidth/2,els=document.querySelectorAll('.room');let
 
 // ---- one photo on its own rope: swipe pulls the rope
 const rail=$('rail'),view=$('view'),glows=[...document.querySelectorAll('.glow')];let g=0,built=false,top0=76;
-const slides=list.map((p,i)=>{const s=document.createElement('div');s.className='slide';s.innerHTML=`<div class="print"><img alt="${CAPS[p.n]}"><p><strong>${CAPS[p.n]}</strong><small>${ROOMS[p.r][0]}، ${i+1} من ${list.length}</small></p></div><i></i><i></i>`;
+const slides=list.map((p,i)=>{const s=document.createElement('div');s.className='slide';s.innerHTML=`<div class="print"><img alt="${CAPS[p.n]}"><div class="cap">${QUOTES[p.n]?`<b>${QUOTES[p.n]}</b>`:""}<p><strong>${CAPS[p.n]}</strong><small>${ROOMS[p.r][0]}، ${i+1} من ${list.length}</small></p></div></div><i></i><i></i>`;
  const a=s.firstChild;a.onclick=e=>{e.stopPropagation();i===cur?magnify():go(i)};rail.append(s);return{s,a,im:a.querySelector('img'),i,v:0,r:0}});
 rail.onclick=()=>shut();
-const size=()=>{const W=innerWidth,H=innerHeight,cap=W<480?54:62;top0=76;slides.forEach((o,i)=>{const p=list[i],R=p.port?2/3:RATIO[p.n]||1.5,m=Math.max(10,Math.min(20,W*.02)),ph=Math.min(H-76-28-m-cap,(Math.min(W*(W<480?.91:.86),1500)-2*m)/R),pw=ph*R,w=pw+2*m,h=ph+m+cap,gap=W<480?W*.025:W*.045;
- o.w=w;o.h=h;o.s.style.width=w+gap*2+'px';o.a.style.cssText+=`;left:${gap}px;width:${w}px;height:${h}px`;o.im.style.cssText=`left:${m}px;top:${m}px;width:${pw}px;height:${ph}px`;o.a.lastChild.style.cssText=`height:${cap}px;padding:0 ${m}px`;
+const size=()=>{const W=innerWidth,H=innerHeight;top0=76;slides.forEach((o,i)=>{const p=list[i],R=p.port?2/3:RATIO[p.n]||1.5,m=Math.max(10,Math.min(20,W*.02)),gap=W<480?W*.025:W*.045,wide=(Math.min(W*(W<480?.91:.86),1500)-2*m)/R,C=o.a.lastChild;let cap=62,ph,pw,w;
+ // the paper grows with its quote, and the photo gives way only as much as the screen needs
+ C.style.cssText=`padding:0 ${m}px;height:auto`;for(let n=0;n<4;n++){ph=Math.min(H-76-24-m-cap,wide);pw=Math.max(ph*R,Math.min(300,W*.8));w=pw+2*m;o.a.style.width=w+'px';const c=C.offsetHeight+(W<480?26:30);if(n<3)cap=c;else cap=Math.max(cap,c)}
+ let h=ph+m+cap;const side=H<480&&W>H;o.a.classList.toggle('side',side);if(side){ph=Math.min(H-76-20-2*m,(W*.8-250)/R);pw=ph*R;h=ph+2*m;w=pw+2*m+230}
+ o.w=w;o.h=h;o.s.style.width=w+gap*2+'px';o.a.style.cssText+=`;left:${gap}px;width:${w}px;height:${h}px`;o.im.style.cssText=`left:${side?w-m-pw:m+(pw-ph*R)/2}px;top:${m}px;width:${ph*R}px;height:${ph}px`;C.style.cssText=side?`left:0;right:auto;width:230px;height:${h}px;padding:0 16px`:`height:${cap}px;padding:0 ${m}px`;
  const[c,e]=o.s.querySelectorAll(':scope>i');c.style.left=gap+w*.06+'px';e.style.left=gap+w*.94-12+'px';if(i===0)o.s.style.marginInlineStart=Math.max(0,(W-w-2*gap)/2)+'px';if(i===slides.length-1)o.s.style.marginInlineEnd=Math.max(0,(W-w-2*gap)/2)+'px'})};
 const hoist=()=>{size();top0=76+Math.max(0,(innerHeight-76-Math.max(...slides.map(o=>o.h)))*.42);rail.style.setProperty('--t',top0+'px')};
 const centreOn=(i,smooth)=>{const b=slides[i].s.getBoundingClientRect();rail.scrollBy({left:b.left+b.width/2-innerWidth/2,behavior:smooth&&!still?'smooth':'instant'})};
