@@ -137,14 +137,14 @@ html,body,#walk,#rail{overscroll-behavior:none}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg>
 <main id="walk" tabindex="0" aria-label="المعرض. اسحب يميناً ويساراً لتمشي مع الحبل.">
 <div id="house">
-<section class="room" data-r="yard"><img src="rooms/yard.jpg?v=5" alt="" fetchpriority=high><div class="in"><div id="title" style="position:absolute"><h1 class="paint">القدس بعيون يافعاتها</h1>
+<section class="room" data-r="yard"><img src="rooms/yard.jpg?v=6" alt="" fetchpriority=high><div class="in"><div id="title" style="position:absolute"><h1 class="paint">القدس بعيون يافعاتها</h1>
 <div><p>عشرون صورة التقطتها يافعات من القدس، أعمارهن بين 12 و15 سنة تقريباً.</p><p>في مشروع نمو، استخدمت مجموعة من اليافعات من مدينة القدس الأدوات الرقمية والإعلامية للتعبير عن أفكارهن وتجاربهن.</p><p>يأتي هذا المعرض ضمن مشروع نمو الذي تنفذه مؤسسة الرؤيا الفلسطينية بالتعاون مع صندوق الأمم المتحدة للسكان <bdi>(UNFPA)</bdi>.</p><img id="wall" src="wall-logos.png?v=7" alt="شعارا الرؤيا الفلسطينية وصندوق الأمم المتحدة للسكان"></div></div></div></section>
-<section class="room" data-r="doors"><img src="rooms/doors.jpg?v=5" alt="" loading=lazy><div class="in"></div></section>
-<section class="room" data-r="stairs"><img src="rooms/stairs.jpg?v=5" alt="" loading=lazy><div class="in"></div></section>
-<section class="room" data-r="homes"><img src="rooms/homes.jpg?v=5" alt="" loading=lazy><div class="in"></div></section>
-<section class="room" data-r="kitchen"><img src="rooms/kitchen.jpg?v=5" alt="" loading=lazy><div class="in"></div></section>
-<section class="room" data-r="girls"><img src="rooms/girls.jpg?v=5" alt="" loading=lazy><div class="in"></div></section>
-<section class="room" data-r="roof"><img src="rooms/roof.jpg?v=5" alt="" loading=lazy><div class="in"></div></section>
+<section class="room" data-r="doors"><img src="rooms/doors.jpg?v=6" alt="" loading=lazy><div class="in"></div></section>
+<section class="room" data-r="stairs"><img src="rooms/stairs.jpg?v=6" alt="" loading=lazy><div class="in"></div></section>
+<section class="room" data-r="homes"><img src="rooms/homes.jpg?v=6" alt="" loading=lazy><div class="in"></div></section>
+<section class="room" data-r="kitchen"><img src="rooms/kitchen.jpg?v=6" alt="" loading=lazy><div class="in"></div></section>
+<section class="room" data-r="girls"><img src="rooms/girls.jpg?v=6" alt="" loading=lazy><div class="in"></div></section>
+<section class="room" data-r="roof"><img src="rooms/roof.jpg?v=6" alt="" loading=lazy><div class="in"></div></section>
 </div>
 </main>
 <button id="hint">امشِ مع الحبل<b aria-hidden="true">←</b></button>
@@ -262,7 +262,7 @@ const size=()=>{const W=innerWidth,H=innerHeight;top0=76;slides.forEach((o,i)=>{
  const[c,e]=o.s.querySelectorAll(':scope>i');c.style.left=gap+w*.06+'px';e.style.left=gap+w*.94-12+'px';if(i===0)o.s.style.marginInlineStart=Math.max(0,(W-w-2*gap)/2)+'px'})};
 const hoist=()=>{size();top0=76+Math.max(0,(innerHeight-76-Math.max(...slides.map(o=>o.h)))*.42);rail.style.setProperty('--t',top0+'px')};
 const centreOn=(i,smooth)=>{const b=slides[i].s.getBoundingClientRect();rail.scrollBy({left:b.left+b.width/2-innerWidth/2,behavior:smooth&&!still?'smooth':'instant'})};
-const mark=i=>{cur=i;slides.forEach((o,j)=>{o.s.classList.toggle('now',j===i);if(!o.im)return;if(Math.abs(j-i)<=1){if(!o.im.src)o.im.src=SRC(list[j].n)+'l.jpg'}else if(Math.abs(j-i)>2&&o.im.src)o.im.removeAttribute('src')});g^=1;view.classList.toggle('end',!!pages[i].end);glows[g].style.backgroundImage=pages[i].end?'url(rooms/roof.jpg?v=5)':`url(${SRC(pages[i].n)}m.jpg)`;glows[g].classList.add('on');glows[g^1].classList.remove('on')};
+const mark=i=>{cur=i;slides.forEach((o,j)=>{o.s.classList.toggle('now',j===i);if(!o.im)return;if(Math.abs(j-i)<=1){if(!o.im.src)o.im.src=SRC(list[j].n)+'l.jpg'}else if(Math.abs(j-i)>2&&o.im.src)o.im.removeAttribute('src')});g^=1;view.classList.toggle('end',!!pages[i].end);glows[g].style.backgroundImage=pages[i].end?'url(rooms/roof.jpg?v=6)':`url(${SRC(pages[i].n)}m.jpg)`;glows[g].classList.add('on');glows[g^1].classList.remove('on')};
 // the text can only be measured once its typeface has arrived
 document.fonts?.addEventListener?.("loadingdone",()=>{if(built){hoist();if(cur>=0)centreOn(cur,false)}});
 const go=i=>{if(slides[i])centreOn(i,true)};
@@ -342,7 +342,7 @@ const rooms=[...document.querySelectorAll('.room')].map(el=>{const r=el.dataset.
 // prints, videos and big files further than one screen away are let go of
 const near=()=>{const W=innerWidth;for(const m of rooms){const b=m.el.getBoundingClientRect(),seen=Math.min(W,b.right)-Math.max(0,b.left),close=b.right>-W&&b.left<2*W;m.el.classList.toggle('far',!close);
   if(!close&&m.v.src){m.v.classList.remove('on');m.v.pause();m.v.removeAttribute('src');m.v.load()}
-  if(close&&!m.v.src)m.v.src=`rooms/${m.r}.mp4?v=5`;if(seen>0&&!document.hidden){if(m.v.paused)m.v.play().catch(()=>{})}else if(!m.v.paused)m.v.pause()}};
+  if(close&&!m.v.src)m.v.src=`rooms/${m.r}.mp4?v=6`;if(seen>0&&!document.hidden){if(m.v.paused)m.v.play().catch(()=>{})}else if(!m.v.paused)m.v.pause()}};
 
 document.addEventListener('visibilitychange',near);
 addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('keys')});addEventListener('pointerdown',()=>document.documentElement.classList.remove('keys'));
