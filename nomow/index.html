@@ -128,6 +128,9 @@ p,h1,h2{margin:0}
 #title .credit{padding:22px 30px}#title .credit>div,.card .credit>div{margin-top:0!important}.card .credit{margin:0;transform:none}.card .credit img{height:60px}.card .credit .un{height:72px}.card .credit>div{gap:36px}.card h2{font-size:70px;text-wrap:balance}.card{padding:34px;gap:20px;font-size:35px}
 #wall{position:absolute;right:0;top:962px;width:640px;height:96px;pointer-events:none}
 .card{gap:18px;padding:30px 44px;font-size:34px;line-height:1.5}.card p{text-wrap:balance}.card .credit{margin-top:16px}.card .credit>div{gap:36px}.card .credit img{height:50px}.card .credit .un{height:62px}
+/* the closing card is the last page after the photos */
+.print>.card{position:absolute;left:0;top:0;transform-origin:0 0}.print .card p{display:block;color:inherit;font-size:inherit;line-height:inherit}.slide.now .print:has(>.card){cursor:default!important}.end #big{display:none}.card:focus{outline:none}
+html,body,#walk,#rail{overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -200,7 +203,7 @@ document.documentElement.classList.toggle('still',still);try{localStorage.remove
 // homography: rectangle w x h -> four corners, as a CSS matrix
 const matrix=(w,h,[a,b,c,d])=>{const dx1=b[0]-c[0],dx2=d[0]-c[0],sx=a[0]-b[0]+c[0]-d[0],dy1=b[1]-c[1],dy2=d[1]-c[1],sy=a[1]-b[1]+c[1]-d[1],z=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/z,v=(dx1*sy-sx*dy1)/z;
  return `matrix3d(${[(b[0]-a[0]+g*b[0])/w,(b[1]-a[1]+g*b[1])/w,0,g/w,(d[0]-a[0]+v*d[0])/h,(d[1]-a[1]+v*d[1])/h,0,v/h,0,0,1,0,a[0],a[1],0,1].join()})`};
-const list=[],PORT=new Set([8,10,13,15,16,18,19,20]);
+let END;const list=[],PORT=new Set([8,10,13,15,16,18,19,20]);
 const sheets=[],SRC=n=>`photos/${String(n).padStart(2,'0')}-`;
 const hang=(el,q,inner,n)=>{const w=Math.round((q[1][0]-q[0][0]+q[2][0]-q[3][0])/2),h=Math.round((q[3][1]-q[0][1]+q[2][1]-q[1][1])/2),s=document.createElement('div');s.className='sheet';s.style.cssText=`width:${w}px;height:${h}px;transform:${matrix(w,h,q)}`;s.append(inner);
  for(const x of[.05,.95]){const i=document.createElement('i');i.style.left=w*x-7+'px';s.append(i)}el.append(s);sheets.push({s,inner,el:el.parentNode,ph:sheets.length*1.7,a:0,v:0,w});return{s,w,h}};
@@ -209,7 +212,7 @@ for(const r in ROOMS){const el=document.querySelector(`[data-r=${r}]`),box=el.qu
  for(const n of ROOMS[r][0]){const q=QUADS[r][n],b=document.createElement('button');b.setAttribute('aria-label',`${CAPS[n]}. اعرض الصورة كبيرة`);
   const port=PORT.has(n),{s,w,h}=hang(box,q,b,n),R=port?2/3:RATIO[n]||1.5,m=.052*Math.max(w,h),t=Math.min((w-2*m)/R,h-2*m),im=new Image();im.alt='';im.loading='lazy';im.src=SRC(n)+'m.jpg';im.style.cssText=`width:${t*R}px;height:${t}px;left:${(w-t*R)/2}px;top:${(h-t)/2}px`;b.append(im);qs.push(q);
   const i=list.length;b.onclick=()=>{if(!moved)open(i)};list.push({n,r,q,b,s,el,port})}
- if(r==='roof')for(const[q,h]of CARDS){const c=document.createElement('div');c.className='card';c.innerHTML=h;hang(box,q,c);qs.push(q)}
+ if(r==='roof')for(const[q,h]of CARDS){const c=document.createElement('div');c.className='card';c.innerHTML=h;c.tabIndex=-1;END={end:true,q,b:c,el,s:hang(box,q,c).s,h};qs.push(q)}
  // the rope: straight over a print, sagging between prints
  qs.sort((a,b)=>a[0][0]-b[0][0]);const at=(q,u)=>[q[0][0]+(q[1][0]-q[0][0])*u,q[0][1]+(q[1][1]-q[0][1])*u-30];let d='',p=[-20,qs[0][0][1]-60];d=`M${p}`;
  for(const q of qs){const a=at(q,.05),b=at(q,.95);d+=`Q${(p[0]+a[0])/2} ${(p[1]+a[1])/2+Math.min(46,(a[0]-p[0])*.09)} ${a}L${b}`;p=b}
@@ -246,31 +249,33 @@ for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(!tug)retu
 
 // ---- one photo on its own rope: swipe pulls the rope
 const rail=$('rail'),view=$('view'),glows=[...document.querySelectorAll('.glow')];let g=0,built=false,top0=76;
-const slides=list.map((p,i)=>{const s=document.createElement('div');s.className='slide';s.innerHTML=`<div class="print"><img alt="${CAPS[p.n]}"><div class="cap"><p><strong>${CAPS[p.n]}</strong><small>${i+1} من ${list.length}</small></p>${QUOTES[p.n]?`<q>${QUOTES[p.n]}</q>`:""}</div></div><i></i><i></i>`;
- const a=s.firstChild;a.onclick=e=>{e.stopPropagation();i===cur?magnify():go(i)};rail.append(s);return{s,a,im:a.querySelector('img'),i,v:0,r:0}});
+const pages=[...list,END],EW=END.q[1][0]-END.q[0][0],EH=END.q[2][1]-END.q[1][1];
+const slides=pages.map((p,i)=>{const s=document.createElement('div');s.className='slide';s.innerHTML=p.end?`<div class="print"><div class="card">${p.h}</div></div><i></i><i></i>`:`<div class="print"><img alt="${CAPS[p.n]}"><div class="cap"><p><strong>${CAPS[p.n]}</strong><small>${i+1} من ${list.length}</small></p>${QUOTES[p.n]?`<q>${QUOTES[p.n]}</q>`:""}</div></div><i></i><i></i>`;
+ const a=s.firstChild;a.onclick=e=>{e.stopPropagation();i===cur?magnify():go(i)};rail.append(s);return{s,a,im:p.end?null:a.querySelector('img'),i,v:0,r:0}});
 rail.onclick=()=>shut();
-const size=()=>{const W=innerWidth,H=innerHeight;top0=76;slides.forEach((o,i)=>{const p=list[i],R=p.port?2/3:RATIO[p.n]||1.5,m=Math.max(10,Math.min(20,W*.02)),gap=W<480?W*.025:W*.045,wide=(Math.min(W*(W<480?.91:.86),1500)-2*m)/R,C=o.a.lastChild;let cap=62,ph,pw,w;
+const size=()=>{const W=innerWidth,H=innerHeight;top0=76;slides.forEach((o,i)=>{const p=pages[i];if(p.end){const gap=W<480?W*.025:W*.045,w=Math.min(W*(W<480?.91:.7),820,(H-76-30)*EW/EH),h=w*EH/EW;o.w=w;o.h=h;o.s.style.width=w+gap*2+'px';o.s.style.marginInlineEnd=Math.max(0,(W-w-2*gap)/2)+'px';o.a.style.cssText=`left:${gap}px;width:${w}px;height:${h}px`;o.a.firstChild.style.cssText=`width:${EW}px;height:${EH}px;transform:scale(${w/EW})`;const[c,e]=o.s.querySelectorAll(':scope>i');c.style.left=gap+w*.05-6+'px';e.style.left=gap+w*.95-6+'px';return}
+ const R=p.port?2/3:RATIO[p.n]||1.5,m=Math.max(10,Math.min(20,W*.02)),gap=W<480?W*.025:W*.045,wide=(Math.min(W*(W<480?.91:.86),1500)-2*m)/R,C=o.a.lastChild;let cap=62,ph,pw,w;
  // the paper grows with its quote, and the photo gives way only as much as the screen needs
  C.style.cssText=`padding:0 ${m}px;height:auto`;for(let n=0;n<4;n++){ph=Math.min(H-76-24-m-cap,wide);pw=Math.max(ph*R,Math.min(300,W*.8));w=pw+2*m;o.a.style.width=w+'px';const c=C.offsetHeight+(W<480?26:30);if(n<3)cap=c;else cap=Math.max(cap,c)}
  let h=ph+m+cap;const side=H<480&&W>H;o.a.classList.toggle('side',side);if(side){ph=Math.min(H-76-20-2*m,(W*.8-250)/R);pw=ph*R;h=ph+2*m;w=pw+2*m+230}
  o.w=w;o.h=h;o.s.style.width=w+gap*2+'px';o.a.style.cssText+=`;left:${gap}px;width:${w}px;height:${h}px`;o.im.style.cssText=`left:${side?w-m-pw:m+(pw-ph*R)/2}px;top:${m}px;width:${ph*R}px;height:${ph}px`;C.style.cssText=side?`left:0;right:auto;width:230px;height:${h}px;padding:0 16px`:`height:${cap}px;padding:0 ${m}px`;
- const[c,e]=o.s.querySelectorAll(':scope>i');c.style.left=gap+w*.06+'px';e.style.left=gap+w*.94-12+'px';if(i===0)o.s.style.marginInlineStart=Math.max(0,(W-w-2*gap)/2)+'px';if(i===slides.length-1)o.s.style.marginInlineEnd=Math.max(0,(W-w-2*gap)/2)+'px'})};
+ const[c,e]=o.s.querySelectorAll(':scope>i');c.style.left=gap+w*.06+'px';e.style.left=gap+w*.94-12+'px';if(i===0)o.s.style.marginInlineStart=Math.max(0,(W-w-2*gap)/2)+'px'})};
 const hoist=()=>{size();top0=76+Math.max(0,(innerHeight-76-Math.max(...slides.map(o=>o.h)))*.42);rail.style.setProperty('--t',top0+'px')};
 const centreOn=(i,smooth)=>{const b=slides[i].s.getBoundingClientRect();rail.scrollBy({left:b.left+b.width/2-innerWidth/2,behavior:smooth&&!still?'smooth':'instant'})};
-const mark=i=>{cur=i;slides.forEach((o,j)=>{o.s.classList.toggle('now',j===i);if(Math.abs(j-i)<=1){if(!o.im.src)o.im.src=SRC(list[j].n)+'l.jpg'}else if(Math.abs(j-i)>2&&o.im.src)o.im.removeAttribute('src')});g^=1;glows[g].style.backgroundImage=`url(${SRC(list[i].n)}m.jpg)`;glows[g].classList.add('on');glows[g^1].classList.remove('on')};
+const mark=i=>{cur=i;slides.forEach((o,j)=>{o.s.classList.toggle('now',j===i);if(!o.im)return;if(Math.abs(j-i)<=1){if(!o.im.src)o.im.src=SRC(list[j].n)+'l.jpg'}else if(Math.abs(j-i)>2&&o.im.src)o.im.removeAttribute('src')});g^=1;view.classList.toggle('end',!!pages[i].end);glows[g].style.backgroundImage=pages[i].end?'url(rooms/roof.jpg?v=5)':`url(${SRC(pages[i].n)}m.jpg)`;glows[g].classList.add('on');glows[g^1].classList.remove('on')};
 // the text can only be measured once its typeface has arrived
 document.fonts?.addEventListener?.("loadingdone",()=>{if(built){hoist();if(cur>=0)centreOn(cur,false)}});
 const go=i=>{if(slides[i])centreOn(i,true)};
 const corners=o=>{const b=o.s.getBoundingClientRect(),x=b.left+parseFloat(o.a.style.left);return[[x,top0],[x+o.w,top0],[x+o.w,top0+o.h],[x,top0+o.h]]};
 let flying=null;
 const land=()=>{if(flying){flying.f.remove();flying.p.s.classList.remove('gone');slides[flying.i].s.classList.remove('wait');flying=null}};
-const flight=(i,out,done)=>{land();const p=list[i],o=slides[i],f=o.a.cloneNode(true);f.classList.add('fly');f.style.transform='';o.s.classList.add('wait');p.s.classList.add('gone');body.append(f);const me=flying={f,p,i};
+const flight=(i,out,done)=>{land();const p=pages[i],o=slides[i],f=o.a.cloneNode(true);f.classList.add('fly');f.style.transform='';o.s.classList.add('wait');p.s.classList.add('gone');body.append(f);const me=flying={f,p,i};
  const im=f.querySelector('img');const ready=im.complete?Promise.resolve():Promise.race([im.decode().catch(()=>0),new Promise(r=>setTimeout(r,900))]);f.style.visibility='hidden';
  // until the big file is in, the copy already on the wall stands in for it
- im.style.background=`center/cover url(${SRC(p.n)}m.jpg)`;f.style.visibility='';void ready;
+ if(!p.end)im.style.background=`center/cover url(${SRC(p.n)}m.jpg)`;f.style.visibility='';void ready;
  tween(out?760:520,u=>{if(flying!==me)return;const a=home(p),b=corners(o),q=mix(out?a:b,out?b:a,u),lift=Math.sin(u*Math.PI)*innerHeight*.035;f.style.transform=matrix(o.w,o.h,q.map(([x,y])=>[x,y-lift]))},()=>{if(flying===me){land();done&&done()}})};
 const open=i=>{if(cur>=0){go(i);return}if(!built){built=true;hoist()}body.classList.add('open');view.inert=false;walk.inert=line.inert=true;mark(i);centreOn(i,false);reach(list[i],false);flight(i,true);$('shut').focus({preventScroll:true})};
-const shut=()=>{if(cur<0)return;const i=cur,p=list[i];centreOn(i,false);reach(p,false);body.classList.remove('open');view.inert=true;walk.inert=line.inert=false;cur=-1;flight(i,false);p.b.focus({preventScroll:true})};
+const shut=()=>{if(cur<0)return;const i=cur,p=pages[i];centreOn(i,false);reach(p,false);body.classList.remove('open');view.inert=true;walk.inert=line.inert=false;cur=-1;flight(i,false);p.b.focus({preventScroll:true})};
 $('shut').onclick=e=>{e.stopPropagation();shut()};
 let tick=0;rail.addEventListener('scroll',()=>{if(tick||cur<0)return;tick=requestAnimationFrame(()=>{tick=0;if(cur<0)return;const m=innerWidth/2;let best=cur,bd=1e9;slides.forEach((o,i)=>{const b=o.s.getBoundingClientRect(),q=Math.abs(b.left+b.width/2-m);if(q<bd){bd=q;best=i}});if(best!==cur)mark(best)})},{passive:true});
 let wheelAt=0;view.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();if(e.timeStamp-wheelAt<420||Math.abs(e.deltaY)<8)return;wheelAt=e.timeStamp;go(cur+(e.deltaY>0?1:-1))},{passive:false});
@@ -288,7 +293,7 @@ const Z={on:false,x:0,y:0,s:1,min:1,w:1,h:1,
  by(f){this.at(this.s*f,innerWidth/2,innerHeight/2)},
  fit(){this.min=Math.min(innerWidth/this.w,innerHeight/this.h);this.cover=Math.max(innerWidth/this.w,innerHeight/this.h);this.max=Math.max(this.min*5,this.cover*3)},
  close(){if(!this.on)return;this.on=false;zoom.classList.remove('on');zoom.inert=true;view.inert=false;$('big').focus({preventScroll:true})}};
-const magnify=()=>{if(cur<0)return;land();const p=list[cur],R=p.port?2/3:RATIO[p.n]||1.5;Z.w=1000*R;Z.h=1000;zi.style.width=Z.w+'px';zi.style.height='1000px';zi.src=SRC(p.n)+'l.jpg';zi.alt=CAPS[p.n];Z.fit();
+const magnify=()=>{if(cur<0||pages[cur].end)return;land();const p=list[cur],R=p.port?2/3:RATIO[p.n]||1.5;Z.w=1000*R;Z.h=1000;zi.style.width=Z.w+'px';zi.style.height='1000px';zi.src=SRC(p.n)+'l.jpg';zi.alt=CAPS[p.n];Z.fit();
  // a wide photo on a tall phone starts by filling the screen, otherwise it would hardly grow
  Z.s=Z.cover/Z.min>1.9?Z.cover:Z.min;Z.x=(innerWidth-Z.w*Z.s)/2;Z.y=(innerHeight-Z.h*Z.s)/2;Z.on=true;Z.put();zoom.classList.add('on');zoom.inert=false;view.inert=true;$('zout').focus({preventScroll:true})};
 $('big').onclick=e=>{e.stopPropagation();magnify()};$('zout').onclick=()=>Z.close();$('zmore').onclick=()=>Z.by(1.5);$('zless').onclick=()=>Z.by(1/1.5);
@@ -342,6 +347,8 @@ const near=()=>{const W=innerWidth;for(const m of rooms){const b=m.el.getBoundin
 document.addEventListener('visibilitychange',near);
 addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('keys')});addEventListener('pointerdown',()=>document.documentElement.classList.remove('keys'));
 walk.addEventListener('scroll',near,{passive:true});addEventListener('resize',near);near();
+for(const el of[rail,walk]){let t=null;el.addEventListener('touchstart',e=>{const c=e.touches[0],max=el.scrollWidth-el.clientWidth;t=e.touches.length>1?null:{x:c.clientX,y:c.clientY,first:el.scrollLeft>-2,last:el.scrollLeft<2-max}},{passive:true});
+ el.addEventListener('touchmove',e=>{if(!t)return;const x=e.touches[0].clientX-t.x,y=e.touches[0].clientY-t.y;if(e.cancelable&&Math.abs(x)>Math.abs(y)&&(x>0?t.last:t.first))e.preventDefault()},{passive:false})}
 window.rope={open,shut,go,list,get at(){return cur}};
 }
 </script>
