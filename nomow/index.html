@@ -137,9 +137,6 @@ html,body,#walk,#rail{overscroll-behavior:none}
 #intro{position:fixed;inset:0;z-index:10;background:#120e0bd9;display:grid;place-items:center;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}#intro.on{visibility:visible;opacity:1;transition:opacity .35s}
 .paper{background:#f7f5f0;color:#2a2722;width:min(680px,92vw);max-height:calc(100% - 144px);overflow-y:auto;overscroll-behavior:contain;padding:34px clamp(22px,5vw,52px) 40px;box-shadow:0 24px 50px #000a;font-size:20px;line-height:1.75;outline:none}
 .paper h2{font:400 clamp(34px,6vw,46px)/1.1 Rakkas,Amiri,serif;color:#a3301f;margin-bottom:14px}.paper p+p{margin-top:14px}#inx{position:absolute;top:12px;right:12px}
-/* the girls */
-.card h2{font-size:56px}.girls{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:3px 14px;width:100%;font-size:32px;line-height:1.55;white-space:nowrap}.card:has(.girls){padding:26px 26px 24px;gap:10px}
-.girls li:last-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -205,10 +202,9 @@ stairs:{12:box(1730,200,590,424),13:box(1270,190,380,540),16:box(800,205,380,540
 homes:{17:[[2263,379],[2671,321],[2671,767],[2263,729]],7:box(980,200,880,634),6:box(400,320,470,339)},
 kitchen:{1:[[2190,300],[2660,232],[2660,650],[2190,620]],2:box(1040,130,650,468)},
 girls:{4:box(1680,290,540,389),20:box(1210,235,380,540),3:box(580,290,540,389)},
-roof:{5:box(2090,235,570,410),14:box(1460,235,570,410)}};
-// two paper cards on the roof (not photos): the girls' first names, then the partners
-const GIRLS=['صبا','ايلين','تولين','ميرا','ميرا','ليماس','نايا','مريم','جوان','الما','سوار','إيفانا','وفيه','لارا','عفاف','لجين','سارة','جودي','ريتال','سما','بانة','يوستينا','حلا','بيلسان','تاليا','مينا','سحر','اريس','ميار'];
-const CARDS=[[box(820,230,585,560),`<h2>يافعات مشروع «نمو»</h2><ul class="girls">${GIRLS.map(g=>`<li>${g}</li>`).join('')}</ul>`],[box(80,230,690,430),'<p>ضمن مشروع «نمو»، الذي تنفذه مؤسسة الرؤيا الفلسطينية بالشراكة مع صندوق الأمم المتحدة للسكان <bdi>(UNFPA)</bdi>.</p><div class="credit"><div><img src="palvision.png" alt="الرؤيا الفلسطينية"><img class="un" src="unfpa.svg" alt="UNFPA"></div></div>']];
+roof:{5:box(1790,235,700,503),14:box(970,235,700,503)}};
+// one paper card on the roof (not a photo): the partners
+const CARDS=[[box(80,230,690,430),'<p>ضمن مشروع «نمو»، الذي تنفذه مؤسسة الرؤيا الفلسطينية بالشراكة مع صندوق الأمم المتحدة للسكان <bdi>(UNFPA)</bdi>.</p><div class="credit"><div><img src="palvision.png" alt="الرؤيا الفلسطينية"><img class="un" src="unfpa.svg" alt="UNFPA"></div></div>']];
 const $=i=>document.getElementById(i),walk=$('walk'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.documentElement.classList.toggle('still',still);try{localStorage.removeItem('rope-motion')}catch{}
 // homography: rectangle w x h -> four corners, as a CSS matrix
