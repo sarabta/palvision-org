@@ -131,6 +131,15 @@ p,h1,h2{margin:0}
 /* the closing card is the last page after the photos */
 .print>.card{position:absolute;left:0;top:0;transform-origin:0 0}.print .card p{display:block;color:inherit;font-size:inherit;line-height:inherit}.slide.now .print:has(>.card){cursor:default!important}.end #big{display:none}.card:focus{outline:none}
 html,body,#walk,#rail{overscroll-behavior:none}
+/* opening text and the full introduction on paper */
+#title{top:66px}#title h1{font-size:158px;max-width:500px}#title div{margin-top:18px;font-size:33px;line-height:1.47}#title p+p{margin-top:9px}#wall{top:992px}
+#more{display:inline;color:#a3301f;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;font-weight:700;white-space:nowrap;position:relative}#more::before{content:"";position:absolute;inset:-28px -24px}
+#intro{position:fixed;inset:0;z-index:10;background:#120e0bd9;display:grid;place-items:center;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}#intro.on{visibility:visible;opacity:1;transition:opacity .35s}
+.paper{background:#f7f5f0;color:#2a2722;width:min(680px,92vw);max-height:calc(100% - 144px);overflow-y:auto;overscroll-behavior:contain;padding:34px clamp(22px,5vw,52px) 40px;box-shadow:0 24px 50px #000a;font-size:20px;line-height:1.75;outline:none}
+.paper h2{font:400 clamp(34px,6vw,46px)/1.1 Rakkas,Amiri,serif;color:#a3301f;margin-bottom:14px}.paper p+p{margin-top:14px}#inx{position:absolute;top:12px;right:12px}
+/* the girls */
+.card h2{font-size:56px}.girls{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:3px 14px;width:100%;font-size:32px;line-height:1.55;white-space:nowrap}.card:has(.girls){padding:26px 26px 24px;gap:10px}
+.girls li:last-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -138,7 +147,7 @@ html,body,#walk,#rail{overscroll-behavior:none}
 <main id="walk" tabindex="0" aria-label="المعرض. اسحب يميناً ويساراً لتمشي مع الحبل.">
 <div id="house">
 <section class="room" data-r="yard"><img src="rooms/yard.jpg?v=6" alt="" fetchpriority=high><div class="in"><div id="title" style="position:absolute"><h1 class="paint">القدس بعيون يافعاتها</h1>
-<div><p>عشرون صورة التقطتها يافعات من القدس، أعمارهن بين 12 و15 سنة تقريباً.</p><p>في مشروع نمو، استخدمت مجموعة من اليافعات من مدينة القدس الأدوات الرقمية والإعلامية للتعبير عن أفكارهن وتجاربهن.</p><p>يأتي هذا المعرض ضمن مشروع نمو الذي تنفذه مؤسسة الرؤيا الفلسطينية بالتعاون مع صندوق الأمم المتحدة للسكان <bdi>(UNFPA)</bdi>.</p><img id="wall" src="wall-logos.png?v=7" alt="شعارا الرؤيا الفلسطينية وصندوق الأمم المتحدة للسكان"></div></div></div></section>
+<div><p>عشرون صورة التقطتها يافعات من القدس، أعمارهن بين 12 و15 سنة تقريباً.</p><p>في مشروع نمو، استخدمت مجموعة من اليافعات من مدينة القدس الأدوات الرقمية والإعلامية للتعبير عن أفكارهن وتجاربهن.</p><p>يأتي هذا المعرض ضمن مشروع «نمو»، الذي تنفذه مؤسسة الرؤيا الفلسطينية بالشراكة مع صندوق الأمم المتحدة للسكان <bdi>(UNFPA)</bdi>، في إطار جهوده لدعم اليافعات وتعزيز قدراتهن، وتوفير فرص ومساحات تمكّنهن من التعبير عن أنفسهن والمشاركة بفاعلية في مجتمعاتهن. <button id="more">اقرأ المقدمة كاملة</button></p><img id="wall" src="wall-logos.png?v=7" alt="شعارا الرؤيا الفلسطينية وصندوق الأمم المتحدة للسكان"></div></div></div></section>
 <section class="room" data-r="doors"><img src="rooms/doors.jpg?v=6" alt="" loading=lazy><div class="in"></div></section>
 <section class="room" data-r="stairs"><img src="rooms/stairs.jpg?v=6" alt="" loading=lazy><div class="in"></div></section>
 <section class="room" data-r="homes"><img src="rooms/homes.jpg?v=6" alt="" loading=lazy><div class="in"></div></section>
@@ -157,6 +166,7 @@ html,body,#walk,#rail{overscroll-behavior:none}
 <button id="big" class="pill" aria-label="كبّر الصورة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5 5M10.500 7.500v6M7.500 10.500h6"/></svg><span>كبّر</span></button>
 <button id="shut" class="round" aria-label="أعد الصورة إلى الحبل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div id="zoom" role="dialog" aria-modal="true" aria-label="الصورة مكبّرة" inert><img alt=""><button id="zout" class="round" aria-label="إغلاق التكبير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><button id="zless" class="round" aria-label="تصغير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button id="zmore" class="round" aria-label="تكبير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="inh" inert><div class="paper" tabindex="0"><h2 id="inh">القدس بعيون يافعاتها</h2><p>لكل فتاة حكاية، ولكل حكاية زاوية تستحق أن نراها ونسمعها. من هنا، جاءت تجربة اليافعات في صناعة الأفلام والبودكاست ضمن مشروع «نمو»، لتمنحهن مساحة للتعبير عن أفكارهن، ورواية قصصهن، ومشاركة رؤيتهن للعالم من حولهن بأصواتهن ومن منظورهن.</p><p>يأتي هذا المعرض ضمن مشروع «نمو»، الذي تنفذه مؤسسة الرؤيا الفلسطينية بالشراكة مع صندوق الأمم المتحدة للسكان <bdi>(UNFPA)</bdi>، في إطار جهوده لدعم اليافعات وتعزيز قدراتهن، وتوفير فرص ومساحات تمكّنهن من التعبير عن أنفسهن والمشاركة بفاعلية في مجتمعاتهن.</p><p>خاضت مجموعة من اليافعات تجربة تدريبية في مجال صناعة الأفلام والبودكاست، تعرّفن خلالها إلى عالم الإنتاج الإعلامي بمختلف مراحله؛ بدءاً من اختيار الأفكار وتطويرها وكتابة السيناريو، مروراً بالتصوير والإخراج والمونتاج، وصولاً إلى إعداد وتسجيل حلقات البودكاست. ولم تتوقف التجربة عند اكتساب المهارات التقنية، بل أتاحت لهن فرصة اكتشاف قدراتهن، وتعزيز ثقتهن بأنفسهن، والعمل معاً، والتعبير عن آرائهن واهتماماتهن بطريقة إبداعية.</p><p>ومن خلال هذه التجربة، تحولت الأفكار إلى قصص مرئية ومسموعة، وأصبحت الكاميرا والميكروفون وسيلتين للتعبير عن موضوعات وقضايا تهم اليافعات، وتعكس تجاربهن وتساؤلاتهن والطريقة التي ينظرن بها إلى محيطهن.</p><p>ويجمع المعرض مجموعة من الصور التي أنتجتها المشاركات، لتكون شاهداً على رحلتهن من التعلم إلى الإبداع والإنتاج، وعلى ما يمكن أن تحققه المساحات الداعمة عندما تُمنح اليافعات الفرصة للتجربة والمبادرة والتعبير عن أنفسهن.</p><p>اكتشفوا إنتاجات اليافعات، وشاهدوا العالم من خلال عدساتهن. فخلف كل صورة حكاية.</p></div><button id="inx" class="round" aria-label="إغلاق المقدمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div id="note" role="status"></div>
 <script>
 {
@@ -195,15 +205,16 @@ stairs:{12:box(1730,200,590,424),13:box(1270,190,380,540),16:box(800,205,380,540
 homes:{17:[[2263,379],[2671,321],[2671,767],[2263,729]],7:box(980,200,880,634),6:box(400,320,470,339)},
 kitchen:{1:[[2190,300],[2660,232],[2660,650],[2190,620]],2:box(1040,130,650,468)},
 girls:{4:box(1680,290,540,389),20:box(1210,235,380,540),3:box(580,290,540,389)},
-roof:{5:box(1790,235,700,503),14:box(970,235,700,503)}};
-// one paper card on the roof (not a photo): the partners
-const CARDS=[[box(80,230,690,430),'<p>ضمن مشروع نمو الذي تنفذه مؤسسة الرؤيا الفلسطينية بالتعاون مع صندوق الأمم المتحدة للسكان <bdi>(UNFPA)</bdi>.</p><div class="credit"><div><img src="palvision.png" alt="الرؤيا الفلسطينية"><img class="un" src="unfpa.svg" alt="UNFPA"></div></div>']];
+roof:{5:box(2090,235,570,410),14:box(1460,235,570,410)}};
+// two paper cards on the roof (not photos): the girls' first names, then the partners
+const GIRLS=['صبا','ايلين','تولين','ميرا','ميرا','ليماس','نايا','مريم','جوان','الما','سوار','إيفانا','وفيه','لارا','عفاف','لجين','سارة','جودي','ريتال','سما','بانة','يوستينا','حلا','بيلسان','تاليا','مينا','سحر','اريس','ميار'];
+const CARDS=[[box(820,230,585,560),`<h2>يافعات مشروع «نمو»</h2><ul class="girls">${GIRLS.map(g=>`<li>${g}</li>`).join('')}</ul>`],[box(80,230,690,430),'<p>ضمن مشروع «نمو»، الذي تنفذه مؤسسة الرؤيا الفلسطينية بالشراكة مع صندوق الأمم المتحدة للسكان <bdi>(UNFPA)</bdi>.</p><div class="credit"><div><img src="palvision.png" alt="الرؤيا الفلسطينية"><img class="un" src="unfpa.svg" alt="UNFPA"></div></div>']];
 const $=i=>document.getElementById(i),walk=$('walk'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.documentElement.classList.toggle('still',still);try{localStorage.removeItem('rope-motion')}catch{}
 // homography: rectangle w x h -> four corners, as a CSS matrix
 const matrix=(w,h,[a,b,c,d])=>{const dx1=b[0]-c[0],dx2=d[0]-c[0],sx=a[0]-b[0]+c[0]-d[0],dy1=b[1]-c[1],dy2=d[1]-c[1],sy=a[1]-b[1]+c[1]-d[1],z=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/z,v=(dx1*sy-sx*dy1)/z;
  return `matrix3d(${[(b[0]-a[0]+g*b[0])/w,(b[1]-a[1]+g*b[1])/w,0,g/w,(d[0]-a[0]+v*d[0])/h,(d[1]-a[1]+v*d[1])/h,0,v/h,0,0,1,0,a[0],a[1],0,1].join()})`};
-let END;const list=[],PORT=new Set([8,10,13,15,16,18,19,20]);
+const ENDS=[];const list=[],PORT=new Set([8,10,13,15,16,18,19,20]);
 const sheets=[],SRC=n=>`photos/${String(n).padStart(2,'0')}-`;
 const hang=(el,q,inner,n)=>{const w=Math.round((q[1][0]-q[0][0]+q[2][0]-q[3][0])/2),h=Math.round((q[3][1]-q[0][1]+q[2][1]-q[1][1])/2),s=document.createElement('div');s.className='sheet';s.style.cssText=`width:${w}px;height:${h}px;transform:${matrix(w,h,q)}`;s.append(inner);
  for(const x of[.05,.95]){const i=document.createElement('i');i.style.left=w*x-7+'px';s.append(i)}el.append(s);sheets.push({s,inner,el:el.parentNode,ph:sheets.length*1.7,a:0,v:0,w});return{s,w,h}};
@@ -212,7 +223,7 @@ for(const r in ROOMS){const el=document.querySelector(`[data-r=${r}]`),box=el.qu
  for(const n of ROOMS[r][0]){const q=QUADS[r][n],b=document.createElement('button');b.setAttribute('aria-label',`${CAPS[n]}. اعرض الصورة كبيرة`);
   const port=PORT.has(n),{s,w,h}=hang(box,q,b,n),R=port?2/3:RATIO[n]||1.5,m=.052*Math.max(w,h),t=Math.min((w-2*m)/R,h-2*m),im=new Image();im.alt='';im.loading='lazy';im.src=SRC(n)+'m.jpg';im.style.cssText=`width:${t*R}px;height:${t}px;left:${(w-t*R)/2}px;top:${(h-t)/2}px`;b.append(im);qs.push(q);
   const i=list.length;b.onclick=()=>{if(!moved)open(i)};list.push({n,r,q,b,s,el,port})}
- if(r==='roof')for(const[q,h]of CARDS){const c=document.createElement('div');c.className='card';c.innerHTML=h;c.tabIndex=-1;END={end:true,q,b:c,el,s:hang(box,q,c).s,h};qs.push(q)}
+ if(r==='roof')for(const[q,h]of CARDS){const c=document.createElement('div');c.className='card';c.innerHTML=h;c.tabIndex=-1;ENDS.push({end:true,q,b:c,el,s:hang(box,q,c).s,h,w:q[1][0]-q[0][0],t:q[2][1]-q[1][1]});qs.push(q)}
  // the rope: straight over a print, sagging between prints
  qs.sort((a,b)=>a[0][0]-b[0][0]);const at=(q,u)=>[q[0][0]+(q[1][0]-q[0][0])*u,q[0][1]+(q[1][1]-q[0][1])*u-30];let d='',p=[-20,qs[0][0][1]-60];d=`M${p}`;
  for(const q of qs){const a=at(q,.05),b=at(q,.95);d+=`Q${(p[0]+a[0])/2} ${(p[1]+a[1])/2+Math.min(46,(a[0]-p[0])*.09)} ${a}L${b}`;p=b}
@@ -249,11 +260,11 @@ for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(!tug)retu
 
 // ---- one photo on its own rope: swipe pulls the rope
 const rail=$('rail'),view=$('view'),glows=[...document.querySelectorAll('.glow')];let g=0,built=false,top0=76;
-const pages=[...list,END],EW=END.q[1][0]-END.q[0][0],EH=END.q[2][1]-END.q[1][1];
+const pages=[...list,...ENDS];
 const slides=pages.map((p,i)=>{const s=document.createElement('div');s.className='slide';s.innerHTML=p.end?`<div class="print"><div class="card">${p.h}</div></div><i></i><i></i>`:`<div class="print"><img alt="${CAPS[p.n]}"><div class="cap"><p><strong>${CAPS[p.n]}</strong><small>${i+1} من ${list.length}</small></p>${QUOTES[p.n]?`<q>${QUOTES[p.n]}</q>`:""}</div></div><i></i><i></i>`;
  const a=s.firstChild;a.onclick=e=>{e.stopPropagation();i===cur?magnify():go(i)};rail.append(s);return{s,a,im:p.end?null:a.querySelector('img'),i,v:0,r:0}});
 rail.onclick=()=>shut();
-const size=()=>{const W=innerWidth,H=innerHeight;top0=76;slides.forEach((o,i)=>{const p=pages[i];if(p.end){const gap=W<480?W*.025:W*.045,w=Math.min(W*(W<480?.91:.7),820,(H-76-30)*EW/EH),h=w*EH/EW;o.w=w;o.h=h;o.s.style.width=w+gap*2+'px';o.s.style.marginInlineEnd=Math.max(0,(W-w-2*gap)/2)+'px';o.a.style.cssText=`left:${gap}px;width:${w}px;height:${h}px`;o.a.firstChild.style.cssText=`width:${EW}px;height:${EH}px;transform:scale(${w/EW})`;const[c,e]=o.s.querySelectorAll(':scope>i');c.style.left=gap+w*.05-6+'px';e.style.left=gap+w*.95-6+'px';return}
+const size=()=>{const W=innerWidth,H=innerHeight;top0=76;slides.forEach((o,i)=>{const p=pages[i];if(p.end){const EW=p.w,EH=p.t,gap=W<480?W*.025:W*.045,w=Math.min(W*(W<480?.91:.7),820,(H-76-30)*EW/EH),h=w*EH/EW;o.w=w;o.h=h;o.s.style.width=w+gap*2+'px';if(i===pages.length-1)o.s.style.marginInlineEnd=Math.max(0,(W-w-2*gap)/2)+'px';o.a.style.cssText=`left:${gap}px;width:${w}px;height:${h}px`;o.a.firstChild.style.cssText=`width:${EW}px;height:${EH}px;transform:scale(${w/EW})`;const[c,e]=o.s.querySelectorAll(':scope>i');c.style.left=gap+w*.05-6+'px';e.style.left=gap+w*.95-6+'px';return}
  const R=p.port?2/3:RATIO[p.n]||1.5,m=Math.max(10,Math.min(20,W*.02)),gap=W<480?W*.025:W*.045,wide=(Math.min(W*(W<480?.91:.86),1500)-2*m)/R,C=o.a.lastChild;let cap=62,ph,pw,w;
  // the paper grows with its quote, and the photo gives way only as much as the screen needs
  C.style.cssText=`padding:0 ${m}px;height:auto`;for(let n=0;n<4;n++){ph=Math.min(H-76-24-m-cap,wide);pw=Math.max(ph*R,Math.min(300,W*.8));w=pw+2*m;o.a.style.width=w+'px';const c=C.offsetHeight+(W<480?26:30);if(n<3)cap=c;else cap=Math.max(cap,c)}
@@ -282,7 +293,9 @@ let wheelAt=0;view.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(
 // pull down to put it back; drag sideways with a mouse
 let hold=null;view.addEventListener('pointerdown',e=>{hold={x:e.clientX,y:e.clientY,m:e.pointerType==='mouse'}});
 view.addEventListener('pointerup',e=>{if(!hold||cur<0)return;const x=e.clientX-hold.x,y=e.clientY-hold.y,m=hold.m;hold=null;const eat=()=>view.addEventListener('click',c=>{c.stopPropagation();c.preventDefault()},{capture:true,once:true});if(y>80&&Math.abs(x)<y*.7){if(m)eat();shut()}else if(m&&Math.abs(x)>50){eat();go(cur+(x>0?1:-1))}});
-addEventListener('keydown',e=>{if(Z.on){if(e.key==='Escape')Z.close();else if(e.key==='+'||e.key==='=')Z.by(1.5);else if(e.key==='-')Z.by(1/1.5);else if(e.key.startsWith('Arrow')){e.preventDefault();Z.x+={ArrowLeft:80,ArrowRight:-80}[e.key]||0;Z.y+={ArrowUp:80,ArrowDown:-80}[e.key]||0;Z.put()}return}if(e.key==='Escape')shut();else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const d=e.key==='ArrowLeft'?1:-1;if(cur>=0)go(cur+d);else walk.scrollBy({left:-d*innerWidth*.4,behavior:still?'instant':'smooth'})}});
+const intro=$('intro'),page=intro.querySelector('.paper'),read=on=>{intro.classList.toggle('on',on);intro.inert=!on;walk.inert=line.inert=on;if(on){page.scrollTop=0;page.focus({preventScroll:true})}else $('more').focus({preventScroll:true})};
+$('more').onclick=()=>{if(!moved)read(true)};$('inx').onclick=()=>read(false);intro.onclick=e=>{if(e.target===intro)read(false)};
+addEventListener('keydown',e=>{if(intro.classList.contains('on')){if(e.key==='Escape')read(false);return}if(Z.on){if(e.key==='Escape')Z.close();else if(e.key==='+'||e.key==='=')Z.by(1.5);else if(e.key==='-')Z.by(1/1.5);else if(e.key.startsWith('Arrow')){e.preventDefault();Z.x+={ArrowLeft:80,ArrowRight:-80}[e.key]||0;Z.y+={ArrowUp:80,ArrowDown:-80}[e.key]||0;Z.put()}return}if(e.key==='Escape')shut();else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const d=e.key==='ArrowLeft'?1:-1;if(cur>=0)go(cur+d);else walk.scrollBy({left:-d*innerWidth*.4,behavior:still?'instant':'smooth'})}});
 $('hint').onclick=()=>{reach(list[0],true);body.classList.add('walked')};
 
 // ---- zoom: pinch, wheel, double tap or the buttons; drag to look around
