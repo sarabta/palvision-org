@@ -281,7 +281,7 @@ const corners=o=>{const b=o.s.getBoundingClientRect(),x=b.left+parseFloat(o.a.st
 let flying=null;
 const land=()=>{if(flying){flying.f.remove();flying.p.s.classList.remove('gone');slides[flying.i].s.classList.remove('wait');flying=null}};
 const flight=(i,out,done)=>{land();const p=pages[i],o=slides[i],f=o.a.cloneNode(true);f.classList.add('fly');f.style.transform='';o.s.classList.add('wait');p.s.classList.add('gone');body.append(f);const me=flying={f,p,i};
- const im=f.querySelector('img');const ready=im.complete?Promise.resolve():Promise.race([im.decode().catch(()=>0),new Promise(r=>setTimeout(r,900))]);f.style.visibility='hidden';
+ const im=f.querySelector('img');const ready=!im||im.complete?Promise.resolve():Promise.race([im.decode().catch(()=>0),new Promise(r=>setTimeout(r,900))]);f.style.visibility='hidden';
  // until the big file is in, the copy already on the wall stands in for it
  if(!p.end)im.style.background=`center/cover url(${SRC(p.n)}m.jpg)`;f.style.visibility='';void ready;
  tween(out?760:520,u=>{if(flying!==me)return;const a=home(p),b=corners(o),q=mix(out?a:b,out?b:a,u),lift=Math.sin(u*Math.PI)*innerHeight*.035;f.style.transform=matrix(o.w,o.h,q.map(([x,y])=>[x,y-lift]))},()=>{if(flying===me){land();done&&done()}})};
