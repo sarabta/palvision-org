@@ -143,13 +143,13 @@ html,body,#walk,#rail{overscroll-behavior:none}
 #dreams{margin:0;right:150px;top:985px;font-size:124px;color:#ffe9c9;mix-blend-mode:normal;opacity:.9;white-space:nowrap}
 [data-r=night] .card{filter:brightness(.93)}
 /* films and podcasts */
-#start{display:flex;gap:16px;margin:30px 0 0;white-space:nowrap}#start button{position:relative;padding:8px 20px 12px;background:#fbfaf6;font:400 40px/1.25 Rakkas,Amiri,serif;color:#a3301f;box-shadow:0 5px 12px #0004}#start button[aria-pressed=true]{background:#a3301f;color:#fff}#start button::before{content:"";position:absolute;inset:-18px -8px}#wall{top:1090px!important}
+#start{display:flex;gap:16px;margin:30px 0 0;white-space:nowrap}#start button{position:relative;padding:8px 20px 12px;background:#fbfaf6;font:400 40px/1.25 Rakkas,Amiri,serif;color:#a3301f;box-shadow:0 5px 12px #0004}#start .main{background:#a3301f;color:#fff}#start button::before{content:"";position:absolute;inset:-18px -8px}#wall{top:1090px!important}
 .cover{cursor:pointer;justify-content:flex-start;align-items:stretch;gap:0;padding:16px 16px 0;text-align:center;line-height:1.2}.stage{position:relative;background:#15110e;overflow:hidden;aspect-ratio:16/9}
 .stage img,.print .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .go{position:absolute;left:14px;bottom:14px;width:72px;height:72px;border-radius:50%;background:#a3301fe6;display:grid;place-items:center;box-shadow:0 3px 12px #0007}.in .go svg,.go svg{position:static;width:42px;height:42px;fill:#fff}.reel .go{width:84px;height:84px}
-.cover b,.reel b{display:block;font:400 44px/1.12 Rakkas,Amiri,serif;color:#a3301f;text-wrap:balance}.cover b{margin-top:auto;font-size:42px}.cover small{display:block;font-size:26px;color:#5b5348;margin:3px 0 auto}
+.cover b,.reel b{display:block;font:400 44px/1.12 Rakkas,Amiri,serif;color:#a3301f;text-wrap:balance}.cover b{margin-top:auto;font-size:42px}.cover small{display:block;font-size:26px;color:#5b5348;margin:5px 0 auto}
 .sheet>.cover:focus-visible{outline:10px solid #c2267a;outline-offset:6px}
-.reel{display:grid!important;justify-content:stretch;align-items:start;gap:14px;padding:16px 16px 20px;text-align:start;line-height:1.5}.about{padding:0 6px;font-size:25px}.reel small{font-size:23px!important;color:#5b5348}.reel b{margin:2px 0 6px}
+.reel{display:grid!important;justify-content:stretch;align-items:start;gap:14px;padding:16px 16px 20px;text-align:start;line-height:1.5}.about{padding:0 6px;font-size:25px}.reel small{font-size:23px!important;color:#5b5348}.reel b{margin:4px 0 0}.reel small{display:block;margin:12px 0 8px;line-height:1.3}
 .reel .about a{display:inline-block;color:#a3301f;text-underline-offset:6px;padding:8px 0;margin-top:2px;font-weight:700}
 .reel.up .stage{aspect-ratio:9/16;width:290px;justify-self:center}.reel.wide .about{font-size:24px}.reel.wide{padding:18px 18px 20px}.reel.wide b{font-size:50px}
 .reel.wide.up{grid-template-columns:330px 1fr;align-items:center;gap:26px}.reel.wide.up .stage{width:330px}.reel.low{grid-template-columns:470px 1fr;align-items:center;gap:18px;padding:14px}.reel.low.up{grid-template-columns:160px 1fr}.reel.low.up .stage{width:160px}.reel.low .about{font-size:23px;line-height:1.4}
@@ -160,7 +160,7 @@ html,body,#walk,#rail{overscroll-behavior:none}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg>
 <main id="walk" tabindex="0" aria-label="المعرض. اسحب يميناً ويساراً لتمشي مع الحبل.">
 <div id="house">
-<section class="room" data-r="yard"><img src="rooms/yard.jpg?v=6" alt="" fetchpriority=high><div class="in"><div id="title" style="position:absolute"><h1 class="paint">القدس بعيون يافعاتها</h1><nav id="start" aria-label="شو حابب تشوف؟"><button data-m="all" aria-pressed="true">المعرض كامل</button><button data-m="photos" aria-pressed="false">الصور</button><button data-m="videos" aria-pressed="false">الأفلام</button></nav>
+<section class="room" data-r="yard"><img src="rooms/yard.jpg?v=6" alt="" fetchpriority=high><div class="in"><div id="title" style="position:absolute"><h1 class="paint">القدس بعيون يافعاتها</h1><nav id="start" aria-label="من وين حابب تبلّش؟"><button class="main" data-to="">المعرض كامل</button><button data-to="">الصور</button><button data-to="films">الأفلام</button></nav>
 <div><p>عشرون صورة التقطتها يافعات من القدس، أعمارهن بين 11 و16 سنة.</p><p>في مشروع نمو، استخدمت مجموعة من اليافعات من مدينة القدس الأدوات الرقمية والإعلامية للتعبير عن أفكارهن وتجاربهن.</p><p>يأتي هذا المعرض ضمن مشروع «نمو»، الذي تنفذه مؤسسة الرؤيا الفلسطينية بالشراكة مع صندوق الأمم المتحدة للسكان <bdi>(UNFPA)</bdi>، في إطار جهوده لدعم اليافعات وتعزيز قدراتهن، وتوفير فرص ومساحات تمكّنهن من التعبير عن أنفسهن والمشاركة بفاعلية في مجتمعاتهن. <button id="more">اقرأ المقدمة كاملة</button></p><img id="wall" src="wall-logos.png?v=7" alt="شعارا الرؤيا الفلسطينية وصندوق الأمم المتحدة للسكان"></div></div></div></section>
 <section class="room" data-r="doors"><img src="rooms/doors.jpg?v=6" alt="" loading=lazy><div class="in"></div></section>
 <section class="room" data-r="stairs"><img src="rooms/stairs.jpg?v=6" alt="" loading=lazy><div class="in"></div></section>
@@ -285,19 +285,19 @@ const home=p=>{const b=p.el.getBoundingClientRect();return p.q.map(([x,y])=>[b.l
 const reach=(p,smooth)=>{const b=p.b.getBoundingClientRect();walk.scrollBy({left:b.left+b.width/2-innerWidth/2,behavior:smooth&&!still?'smooth':'instant'})};
 
 // ---- the small clothesline: seven scenes, the nearest one grows as you walk
-const MODES={all:()=>true,photos:r=>ROOMS[r][0].length>0,videos:r=>r==='yard'||r in REELS};let mode='all',pulled=false;const shown=r=>MODES[mode](r);
+let pulled=false;
 const visit=r=>{const e=document.querySelector(`[data-r=${r}]`).getBoundingClientRect(),to=r==='yard'?e.right-innerWidth:e.left+e.width/2-innerWidth/2;walk.scrollBy({left:to,behavior:still?'instant':'smooth'})};
 const names=Object.keys(ROOMS),line=$('line'),minis=names.map(r=>{const b=document.createElement('button');b.innerHTML='<i></i>';b.setAttribute('aria-label',`المشهد ${names.indexOf(r)+1} من ${names.length}`);
  b.onclick=()=>{if(!pulled)visit(r)};b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))visit(r)});line.append(b);return b});
 const cord=document.createElementNS('http://www.w3.org/2000/svg','svg');line.prepend(cord);
 let lineW=0,pace=0,long=false,cardW=0,len=0;
 const dip=u=>14+18*4*u*(1-u);
-const lay=()=>{lineW=innerWidth;long=lineW<760&&innerHeight>480;const n=names.filter(shown).length;len=long?n*Math.min(150,lineW*.275):Math.min(1000,lineW-12);pace=len/n;cardW=Math.min(60,pace*.84);line.style.setProperty('--w',cardW+'px');
+const lay=()=>{lineW=innerWidth;long=lineW<760&&innerHeight>480;const n=names.length;len=long?n*Math.min(150,lineW*.275):Math.min(1000,lineW-12);pace=len/n;cardW=Math.min(60,pace*.84);line.style.setProperty('--w',cardW+'px');
  let d='';for(let i=0;i<=30;i++){const x=lineW*i/30;d+=`${i?'L':'M'}${x} ${dip(i/30)}`}cord.innerHTML=`<path d="${d}" fill="none" stroke="#0007" stroke-width="5" transform="translate(1 4)"/><path d="${d}" fill="none" stroke="#dcc9a3" stroke-width="4"/><path d="${d}" fill="none" stroke="#a98f62" stroke-width="4" stroke-dasharray="1.500 3.500"/>`;where()};
-const where=()=>{const m=innerWidth/2,els=document.querySelectorAll('.room:not([hidden])');let at=0;els.forEach((el,i)=>{const b=el.getBoundingClientRect();if(b.left<=m&&b.right>m-64*k)at=i+Math.max(-.5,Math.min(.5,(b.left+b.width/2-m)/b.width))});
+const where=()=>{const m=innerWidth/2,els=document.querySelectorAll('.room');let at=0;els.forEach((el,i)=>{const b=el.getBoundingClientRect();if(b.left<=m&&b.right>m-64*k)at=i+Math.max(-.5,Math.min(.5,(b.left+b.width/2-m)/b.width))});
  // longer than the screen: the scene you are in slides to the middle, and the ends stop at the edges
  const from=long?Math.max(lineW-6-len,Math.min(6,lineW/2-len+(at+.5)*pace)):(lineW-len)/2;
- minis.filter((b,i)=>shown(names[i])).forEach((b,i)=>{const n=Math.max(0,1-Math.abs(i-at)*1.15),push=Math.sign(at-i)*Math.min(1,Math.abs(at-i))*pace*(long?.05:.1),x=from+len-(i+.5)*pace+push;b.style.transform=`translate(${(x-cardW/2).toFixed(1)}px,${dip(Math.max(0,Math.min(1,x/lineW))).toFixed(1)}px) scale(${(.8+.75*n).toFixed(3)})`;b.style.zIndex=n>.5?2:1;Math.abs(i-at)<=.5?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
+ minis.forEach((b,i)=>{const n=Math.max(0,1-Math.abs(i-at)*1.15),push=Math.sign(at-i)*Math.min(1,Math.abs(at-i))*pace*(long?.05:.1),x=from+len-(i+.5)*pace+push;b.style.transform=`translate(${(x-cardW/2).toFixed(1)}px,${dip(Math.max(0,Math.min(1,x/lineW))).toFixed(1)}px) scale(${(.8+.75*n).toFixed(3)})`;b.style.zIndex=n>.5?2:1;Math.abs(i-at)<=.5?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
  if(walk.scrollLeft<-40)body.classList.add('walked')};
 
 // pull the small clothesline and the house moves with it
@@ -308,7 +308,7 @@ for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(!tug)retu
 // ---- one photo on its own rope: swipe pulls the rope
 const rail=$('rail'),view=$('view'),glows=[...document.querySelectorAll('.glow')];let g=0,built=false,top0=76;
 const pages=[...list,...ENDS];
-const REEL=f=>`<div class="print"><div class="card reel${f.up?' up':''}"><div class="stage"><img src="films/${f.y}-l.jpg" alt="" loading=lazy><a class="go" role="button" href="https://www.youtube.com/watch?v=${f.y}" target="_blank" rel="noopener" aria-label="شغّل ${f.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.500z"/></svg></a></div><div class="about"><small>${f.kind}</small><b>${f.name}</b><div>${f.text}</div><a href="https://www.youtube.com/watch?v=${f.y}" target="_blank" rel="noopener">${f.kind.startsWith('بودكاست')?'اسمعها':'شاهده'} على يوتيوب</a></div></div></div><i></i><i></i>`;
+const REEL=f=>`<div class="print"><div class="card reel${f.up?' up':''}"><div class="stage"><img src="films/${f.y}-l.jpg" alt="" loading=lazy><a class="go" role="button" href="https://www.youtube.com/watch?v=${f.y}" target="_blank" rel="noopener" aria-label="شغّل ${f.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.500z"/></svg></a></div><div class="about"><b>${f.name}</b><small>${f.kind}</small><div>${f.text}</div><a href="https://www.youtube.com/watch?v=${f.y}" target="_blank" rel="noopener">${f.kind.startsWith('بودكاست')?'اسمعها':'شاهده'} على يوتيوب</a></div></div></div><i></i><i></i>`;
 const slides=pages.map((p,i)=>{const s=document.createElement('div');s.className='slide';s.innerHTML=p.reel?REEL(p.reel):p.end?`<div class="print"><div class="card${p.dream?" dream":""}">${p.h}</div></div><i></i><i></i>`:`<div class="print"><img alt="${CAPS[p.n]}"><div class="cap"><p><strong>${CAPS[p.n]}</strong><small>${i+1} من ${list.length}</small></p>${QUOTES[p.n]?`<q>${QUOTES[p.n]}</q>`:""}</div></div><i></i><i></i>`;
  const a=s.firstChild;a.onclick=e=>{e.stopPropagation();i===cur?magnify():go(i)};rail.append(s);return{s,a,im:p.end?null:a.querySelector('img'),i,v:0,r:0}});
 rail.onclick=()=>shut();
@@ -319,21 +319,19 @@ slides.forEach((o,i)=>{const f=pages[i].reel;if(!f)return;const g=o.a.querySelec
 document.addEventListener('securitypolicyviolation',e=>{if(watching&&/youtube/.test(e.blockedURI)){stop();note('الفيديو ما بيشتغل داخل هاي الصفحة. اضغط رابط يوتيوب اللي تحته.')}});
 const size=()=>{const W=innerWidth,H=innerHeight;top0=76;slides.forEach((o,i)=>{const p=pages[i];if(p.end){let EW=p.w,EH=p.t,mw=Math.min(W*(W<480?.91:.7),820);const gap=W<480?W*.025:W*.045;
  if(p.reel){const c=o.a.firstChild,low=H<480&&W>H,wide=W>=760&&!low;EW=low?820:wide?(p.reel.up?740:900):460;c.classList.toggle('low',low);c.classList.toggle('wide',wide);c.style.cssText=`width:${EW}px;height:auto`;EH=c.offsetHeight;mw=Math.min(W*(W<480?.91:.86),1240)}
- const w=Math.min(mw,(H-76-30)*EW/EH),h=w*EH/EW;o.w=w;o.h=h;o.s.style.width=w+gap*2+'px';o.a.style.cssText=`left:${gap}px;width:${w}px;height:${h}px`;o.a.firstChild.style.cssText=`width:${EW}px;height:${EH}px;transform:scale(${w/EW})`;const[c,e]=o.s.querySelectorAll(':scope>i');c.style.left=gap+w*.05-6+'px';e.style.left=gap+w*.95-6+'px';return}
+ const w=Math.min(mw,(H-76-30)*EW/EH),h=w*EH/EW;o.w=w;o.h=h;o.s.style.width=w+gap*2+'px';if(i===pages.length-1)o.s.style.marginInlineEnd=Math.max(0,(W-w-2*gap)/2)+'px';o.a.style.cssText=`left:${gap}px;width:${w}px;height:${h}px`;o.a.firstChild.style.cssText=`width:${EW}px;height:${EH}px;transform:scale(${w/EW})`;const[c,e]=o.s.querySelectorAll(':scope>i');c.style.left=gap+w*.05-6+'px';e.style.left=gap+w*.95-6+'px';return}
  const R=p.port?2/3:RATIO[p.n]||1.5,m=Math.max(10,Math.min(20,W*.02)),gap=W<480?W*.025:W*.045,wide=(Math.min(W*(W<480?.91:.86),1500)-2*m)/R,C=o.a.lastChild;let cap=62,ph,pw,w;
  // the paper grows with its quote, and the photo gives way only as much as the screen needs
  C.style.cssText=`padding:0 ${m}px;height:auto`;for(let n=0;n<4;n++){ph=Math.min(H-76-24-m-cap,wide);pw=Math.max(ph*R,Math.min(300,W*.8));w=pw+2*m;o.a.style.width=w+'px';const c=C.offsetHeight+(W<480?26:30);if(n<3)cap=c;else cap=Math.max(cap,c)}
  let h=ph+m+cap;const side=H<480&&W>H;o.a.classList.toggle('side',side);if(side){ph=Math.min(H-76-20-2*m,(W*.8-250)/R);pw=ph*R;h=ph+2*m;w=pw+2*m+230}
  o.w=w;o.h=h;o.s.style.width=w+gap*2+'px';o.a.style.cssText+=`;left:${gap}px;width:${w}px;height:${h}px`;o.im.style.cssText=`left:${side?w-m-pw:m+(pw-ph*R)/2}px;top:${m}px;width:${ph*R}px;height:${ph}px`;C.style.cssText=side?`left:0;right:auto;width:230px;height:${h}px;padding:0 16px`:`height:${cap}px;padding:0 ${m}px`;
- const[c,e]=o.s.querySelectorAll(':scope>i');c.style.left=gap+w*.06+'px';e.style.left=gap+w*.94-12+'px';});
- const seen=slides.filter(o=>!o.s.hidden),gap=W<480?W*.025:W*.045;seen.forEach((o,i)=>{const e=Math.max(0,(W-o.w-2*gap)/2)+'px';o.s.style.marginInlineStart=i?'':e;o.s.style.marginInlineEnd=i<seen.length-1?'':e})};
-const hoist=()=>{size();top0=76+Math.max(0,(innerHeight-76-Math.max(...slides.filter(o=>!o.s.hidden).map(o=>o.h)))*.42);rail.style.setProperty('--t',top0+'px')};
+ const[c,e]=o.s.querySelectorAll(':scope>i');c.style.left=gap+w*.06+'px';e.style.left=gap+w*.94-12+'px';if(i===0)o.s.style.marginInlineStart=Math.max(0,(W-w-2*gap)/2)+'px'})};
+const hoist=()=>{size();top0=76+Math.max(0,(innerHeight-76-Math.max(...slides.map(o=>o.h)))*.42);rail.style.setProperty('--t',top0+'px')};
 const centreOn=(i,smooth)=>{const b=slides[i].s.getBoundingClientRect();rail.scrollBy({left:b.left+b.width/2-innerWidth/2,behavior:smooth&&!still?'smooth':'instant'})};
 const mark=i=>{if(i!==cur)stop();cur=i;slides.forEach((o,j)=>{o.s.classList.toggle('now',j===i);if(!o.im)return;if(Math.abs(j-i)<=1){if(!o.im.src)o.im.src=SRC(list[j].n)+'l.jpg'}else if(Math.abs(j-i)>2&&o.im.src)o.im.removeAttribute('src')});g^=1;view.classList.toggle('end',!!pages[i].end);glows[g].style.backgroundImage=pages[i].end?`url(rooms/${pages[i].r}.jpg?v=6)`:`url(${SRC(pages[i].n)}m.jpg)`;glows[g].classList.add('on');glows[g^1].classList.remove('on')};
 // the text can only be measured once its typeface has arrived
 document.fonts?.addEventListener?.("loadingdone",()=>{if(built){hoist();if(cur>=0)centreOn(cur,false)}});
-const go=i=>{if(slides[i]&&!slides[i].s.hidden)centreOn(i,true)},step=d=>{let i=cur+d;while(slides[i]&&slides[i].s.hidden)i+=d;go(i)};
-let sifted='';const sift=i=>{const key=mode+(mode==='videos'&&!!pages[i].reel);if(key===sifted)return false;sifted=key;slides.forEach((o,j)=>o.s.hidden=!shown(pages[j].r)||mode==='videos'&&!!pages[j].reel!==!!pages[i].reel);return true};
+const go=i=>{if(slides[i])centreOn(i,true)};
 const corners=o=>{const b=o.s.getBoundingClientRect(),x=b.left+parseFloat(o.a.style.left);return[[x,top0],[x+o.w,top0],[x+o.w,top0+o.h],[x,top0+o.h]]};
 let flying=null;
 const land=()=>{if(flying){flying.f.remove();flying.p.s.classList.remove('gone');slides[flying.i].s.classList.remove('wait');flying=null}};
@@ -342,22 +340,21 @@ const flight=(i,out,done)=>{land();const p=pages[i],o=slides[i],f=o.a.cloneNode(
  // until the big file is in, the copy already on the wall stands in for it
  if(!p.end)im.style.background=`center/cover url(${SRC(p.n)}m.jpg)`;f.style.visibility='';void ready;
  tween(out?760:520,u=>{if(flying!==me)return;const a=home(p),b=corners(o),q=mix(out?a:b,out?b:a,u),lift=Math.sin(u*Math.PI)*innerHeight*.035;f.style.transform=matrix(o.w,o.h,q.map(([x,y])=>[x,y-lift]))},()=>{if(flying===me){land();done&&done()}})};
-const open=i=>{if(cur>=0){go(i);return}if(sift(i)|!built){built=true;hoist()}body.classList.add('open');view.inert=false;walk.inert=line.inert=true;mark(i);centreOn(i,false);reach(pages[i],false);flight(i,true);$('shut').focus({preventScroll:true})};
+const open=i=>{if(cur>=0){go(i);return}if(!built){built=true;hoist()}body.classList.add('open');view.inert=false;walk.inert=line.inert=true;mark(i);centreOn(i,false);reach(pages[i],false);flight(i,true);$('shut').focus({preventScroll:true})};
 const shut=()=>{if(cur<0)return;stop();const i=cur,p=pages[i];centreOn(i,false);reach(p,false);body.classList.remove('open');view.inert=true;walk.inert=line.inert=false;cur=-1;flight(i,false);p.b.focus({preventScroll:true})};
 $('shut').onclick=e=>{e.stopPropagation();shut()};
-let tick=0;rail.addEventListener('scroll',()=>{if(tick||cur<0)return;tick=requestAnimationFrame(()=>{tick=0;if(cur<0)return;const m=innerWidth/2;let best=cur,bd=1e9;slides.forEach((o,i)=>{if(o.s.hidden)return;const b=o.s.getBoundingClientRect(),q=Math.abs(b.left+b.width/2-m);if(q<bd){bd=q;best=i}});if(best!==cur)mark(best)})},{passive:true});
-let wheelAt=0;view.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();if(e.timeStamp-wheelAt<420||Math.abs(e.deltaY)<8)return;wheelAt=e.timeStamp;step(e.deltaY>0?1:-1)},{passive:false});
+let tick=0;rail.addEventListener('scroll',()=>{if(tick||cur<0)return;tick=requestAnimationFrame(()=>{tick=0;if(cur<0)return;const m=innerWidth/2;let best=cur,bd=1e9;slides.forEach((o,i)=>{const b=o.s.getBoundingClientRect(),q=Math.abs(b.left+b.width/2-m);if(q<bd){bd=q;best=i}});if(best!==cur)mark(best)})},{passive:true});
+let wheelAt=0;view.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();if(e.timeStamp-wheelAt<420||Math.abs(e.deltaY)<8)return;wheelAt=e.timeStamp;go(cur+(e.deltaY>0?1:-1))},{passive:false});
 // pull down to put it back; drag sideways with a mouse
 let hold=null;view.addEventListener('pointerdown',e=>{hold={x:e.clientX,y:e.clientY,m:e.pointerType==='mouse'}});
-view.addEventListener('pointerup',e=>{if(!hold||cur<0)return;const x=e.clientX-hold.x,y=e.clientY-hold.y,m=hold.m;hold=null;const eat=()=>view.addEventListener('click',c=>{c.stopPropagation();c.preventDefault()},{capture:true,once:true});if(y>80&&Math.abs(x)<y*.7){if(m)eat();shut()}else if(m&&Math.abs(x)>50){eat();step(x>0?1:-1)}});
+view.addEventListener('pointerup',e=>{if(!hold||cur<0)return;const x=e.clientX-hold.x,y=e.clientY-hold.y,m=hold.m;hold=null;const eat=()=>view.addEventListener('click',c=>{c.stopPropagation();c.preventDefault()},{capture:true,once:true});if(y>80&&Math.abs(x)<y*.7){if(m)eat();shut()}else if(m&&Math.abs(x)>50){eat();go(cur+(x>0?1:-1))}});
 const intro=$('intro'),page=intro.querySelector('.paper'),read=on=>{intro.classList.toggle('on',on);intro.inert=!on;walk.inert=line.inert=on;if(on){page.scrollTop=0;page.focus({preventScroll:true})}else $('more').focus({preventScroll:true})};
 $('more').onclick=()=>{if(!moved)read(true)};$('inx').onclick=()=>read(false);intro.onclick=e=>{if(e.target===intro)read(false)};
-addEventListener('keydown',e=>{if(intro.classList.contains('on')){if(e.key==='Escape')read(false);return}if(Z.on){if(e.key==='Escape')Z.close();else if(e.key==='+'||e.key==='=')Z.by(1.5);else if(e.key==='-')Z.by(1/1.5);else if(e.key.startsWith('Arrow')){e.preventDefault();Z.x+={ArrowLeft:80,ArrowRight:-80}[e.key]||0;Z.y+={ArrowUp:80,ArrowDown:-80}[e.key]||0;Z.put()}return}if(e.key==='Escape')shut();else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const d=e.key==='ArrowLeft'?1:-1;if(cur>=0)step(d);else walk.scrollBy({left:-d*innerWidth*.4,behavior:still?'instant':'smooth'})}});
-const PARTS={photos:['photos'],videos:['videos','films'],films:["videos","films"],podcasts:['videos','talks'],dreams:['all','sunset']};
-const jump=r=>{const e=document.querySelector(`[data-r=${r}]`).getBoundingClientRect();walk.scrollBy({left:e.width>innerWidth?e.right-innerWidth:e.left+e.width/2-innerWidth/2,behavior:'instant'});body.classList.add('walked');walk.animate?.([{opacity:0},{opacity:1}],{duration:600,easing:'ease-out'})};
-const pick=m=>{mode=m;document.querySelectorAll('.room').forEach(e=>e.hidden=!shown(e.dataset.r));const on=names.filter(shown);minis.forEach((b,i)=>{b.hidden=!shown(names[i]);b.removeAttribute('aria-current');b.setAttribute('aria-label',`المشهد ${on.indexOf(names[i])+1} من ${on.length}`)});for(const b of document.querySelectorAll('#start button'))b.setAttribute('aria-pressed',b.dataset.m===m);lay();near()};
-for(const b of document.querySelectorAll('#start button'))b.onclick=()=>{if(moved)return;pick(b.dataset.m);if(mode==='videos')jump('films');else{reach(list[0],true);body.classList.add('walked')}};
-const byHash=()=>{const p=PARTS[location.hash.slice(1)];if(!p)return;shut();if(intro.classList.contains('on'))read(false);pick(p[0]);jump(p[1]||'yard')};addEventListener('hashchange',byHash);
+addEventListener('keydown',e=>{if(intro.classList.contains('on')){if(e.key==='Escape')read(false);return}if(Z.on){if(e.key==='Escape')Z.close();else if(e.key==='+'||e.key==='=')Z.by(1.5);else if(e.key==='-')Z.by(1/1.5);else if(e.key.startsWith('Arrow')){e.preventDefault();Z.x+={ArrowLeft:80,ArrowRight:-80}[e.key]||0;Z.y+={ArrowUp:80,ArrowDown:-80}[e.key]||0;Z.put()}return}if(e.key==='Escape')shut();else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const d=e.key==='ArrowLeft'?1:-1;if(cur>=0)go(cur+d);else walk.scrollBy({left:-d*innerWidth*.4,behavior:still?'instant':'smooth'})}});
+const PARTS={photos:'',films:'films',videos:'films',podcasts:'talks',dreams:'sunset'};
+const jump=r=>{body.classList.add('walked');if(!r){reach(list[0],true);return}const e=document.querySelector(`[data-r=${r}]`).getBoundingClientRect();walk.scrollBy({left:e.width>innerWidth?e.right-innerWidth:e.left+e.width/2-innerWidth/2,behavior:'instant'});walk.animate?.([{opacity:0},{opacity:1}],{duration:600,easing:'ease-out'})};
+for(const b of document.querySelectorAll('#start button'))b.onclick=()=>{if(!moved)jump(b.dataset.to)};
+const byHash=()=>{const r=PARTS[location.hash.slice(1)];if(r===undefined)return;shut();if(intro.classList.contains('on'))read(false);jump(r)};addEventListener('hashchange',byHash);
 $('hint').onclick=()=>{reach(list[0],true);body.classList.add('walked')};
 
 // ---- zoom: pinch, wheel, double tap or the buttons; drag to look around
@@ -415,7 +412,7 @@ const sway=t=>{const v=walk.scrollLeft-lastS;lastS=walk.scrollLeft;wind+=(Math.m
 requestAnimationFrame(sway);
 const rooms=[...document.querySelectorAll('.room')].map(el=>{const r=el.dataset.r,v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';v.setAttribute('aria-hidden','true');v.addEventListener('playing',()=>v.classList.add('on'));el.querySelector('img').after(v);return{el,r,v}});
 // prints, videos and big files further than one screen away are let go of
-const near=()=>{const W=innerWidth;for(const m of rooms){const b=m.el.getBoundingClientRect(),seen=Math.min(W,b.right)-Math.max(0,b.left),close=b.width>0&&b.right>-W&&b.left<2*W;m.el.classList.toggle('far',!close);
+const near=()=>{const W=innerWidth;for(const m of rooms){const b=m.el.getBoundingClientRect(),seen=Math.min(W,b.right)-Math.max(0,b.left),close=b.right>-W&&b.left<2*W;m.el.classList.toggle('far',!close);
   if(!close&&m.v.src){m.v.classList.remove('on');m.v.pause();m.v.removeAttribute('src');m.v.load()}
   if(close&&!m.v.src)m.v.src=`rooms/${m.r}.mp4?v=6`;if(seen>0&&!document.hidden){if(m.v.paused)m.v.play().catch(()=>{})}else if(!m.v.paused)m.v.pause()}};
 
